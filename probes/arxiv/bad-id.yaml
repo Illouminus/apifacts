@@ -1,0 +1,9 @@
+id: af:arxiv:probe:bad-id
+service: arxiv
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/query, query: {id_list: agentfacts-not-an-id}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, body_contains: "<title>Error</title>"}

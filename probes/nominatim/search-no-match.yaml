@@ -1,0 +1,9 @@
+id: af:nominatim:probe:search-no-match
+service: nominatim
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /search, query: {q: agentfactsnosuchplacexyz, format: json}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, body_contains: "[]"}

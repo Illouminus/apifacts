@@ -1,0 +1,28 @@
+# OpenStreetMap Nominatim public geocoder, keyless. The usage policy allows at most 1 request per
+# second with an identifying User-Agent and no bulk geocoding; probes are a handful of anonymous
+# GETs per template per 30 min, run serially.
+key: nominatim
+name: OpenStreetMap Nominatim
+hosts: [nominatim.openstreetmap.org]
+doc_hosts: [nominatim.org]
+surfaces:
+  http:
+    base_url: https://nominatim.openstreetmap.org
+    templates:
+      - {method: GET, path: /search}
+      - {method: GET, path: /reverse}
+      - {method: GET, path: /lookup}
+    signal_fields:
+      - status
+      - message
+      - location
+      - content-type
+dimensions:
+  env: {prod: https://nominatim.openstreetmap.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://operations.osmfoundation.org/policies/nominatim/
+probe_budget: {per_template_seconds: 1800}

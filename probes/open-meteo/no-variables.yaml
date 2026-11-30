@@ -1,0 +1,9 @@
+id: af:open-meteo:probe:no-variables
+service: open-meteo
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v1/forecast, query: {latitude: "48.85", longitude: "2.35"}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.hourly, exists: false}

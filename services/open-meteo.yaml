@@ -1,0 +1,24 @@
+# Open-Meteo forecast API, keyless free tier (non-commercial use, 10,000 calls a day). Probes are
+# a few anonymous GETs per template per 30 min.
+key: open-meteo
+name: Open-Meteo
+hosts: [api.open-meteo.com]
+doc_hosts: [open-meteo.com]
+surfaces:
+  http:
+    base_url: https://api.open-meteo.com
+    templates:
+      - {method: GET, path: /v1/forecast}
+    signal_fields:
+      - status
+      - reason
+      - content-type
+dimensions:
+  env: {prod: https://api.open-meteo.com}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://open-meteo.com/en/terms
+probe_budget: {per_template_seconds: 1800}

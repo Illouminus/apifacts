@@ -1,11 +1,13 @@
 # apifacts registry
 
-Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 19 services · 232 facts.
+Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 23 services · 247 facts.
 
 | Service | Facts | ✅ verified | 🔵 official | 🟡 reported | ⚪ stale | ⛔ retracted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Claude API (Anthropic)](anthropic/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
+| [arXiv API](arxiv/index.md) | 3 | 3 | 0 | 0 | 0 | 0 |
 | [crates.io (Rust package registry)](crates-io/index.md) | 6 | 6 | 0 | 0 | 0 | 0 |
+| [Crossref REST API](crossref/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [GitHub REST API](github/index.md) | 29 | 22 | 7 | 0 | 0 | 0 |
 | [Google Calendar API](google-calendar/index.md) | 14 | 11 | 3 | 0 | 0 | 0 |
 | [Cloud Firestore (Firebase) REST API](google-firestore/index.md) | 18 | 15 | 3 | 0 | 0 | 0 |
@@ -13,7 +15,9 @@ Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how i
 | [Google Sheets API](google-sheets/index.md) | 20 | 18 | 2 | 0 | 0 | 0 |
 | [Hacker News API (Firebase)](hacker-news/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [Linear API](linear/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
+| [OpenStreetMap Nominatim](nominatim/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [npm registry](npm-registry/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
+| [Open-Meteo](open-meteo/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [OpenAI API](openai/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
 | [PyPI (Python Package Index)](pypi/index.md) | 16 | 12 | 4 | 0 | 0 | 0 |
 | [Resend](resend/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |

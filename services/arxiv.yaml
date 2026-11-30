@@ -1,0 +1,23 @@
+# arXiv query API (Atom feed), keyless. The API terms of use ask for no more than one request every
+# three seconds; probes are a few anonymous GETs per template per 30 min, run serially.
+key: arxiv
+name: arXiv API
+hosts: [export.arxiv.org]
+doc_hosts: [info.arxiv.org]
+surfaces:
+  http:
+    base_url: https://export.arxiv.org
+    templates:
+      - {method: GET, path: /api/query}
+    signal_fields:
+      - status
+      - content-type
+dimensions:
+  env: {prod: https://export.arxiv.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://info.arxiv.org/help/api/tou.html
+probe_budget: {per_template_seconds: 1800}
