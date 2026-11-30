@@ -1,10 +1,11 @@
 # apifacts registry
 
-Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 16 services · 217 facts.
+Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 17 services · 223 facts.
 
 | Service | Facts | ✅ verified | 🔵 official | 🟡 reported | ⚪ stale | ⛔ retracted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Claude API (Anthropic)](anthropic/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
+| [crates.io (Rust package registry)](crates-io/index.md) | 6 | 6 | 0 | 0 | 0 | 0 |
 | [GitHub REST API](github/index.md) | 29 | 22 | 7 | 0 | 0 | 0 |
 | [Google Calendar API](google-calendar/index.md) | 14 | 11 | 3 | 0 | 0 | 0 |
 | [Cloud Firestore (Firebase) REST API](google-firestore/index.md) | 18 | 15 | 3 | 0 | 0 | 0 |
