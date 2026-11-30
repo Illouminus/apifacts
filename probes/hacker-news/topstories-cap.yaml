@@ -1,0 +1,10 @@
+id: af:hacker-news:probe:topstories-cap
+service: hacker-news
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v0/topstories.json}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: "$[499]", exists: true}
+  - {step: 1, json_path: "$[500]", exists: false}

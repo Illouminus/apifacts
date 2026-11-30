@@ -1,0 +1,9 @@
+id: af:hacker-news:probe:item-not-found-null
+service: hacker-news
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v0/item/999999999999.json}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, body_contains: "null"}

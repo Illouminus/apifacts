@@ -1,0 +1,10 @@
+id: af:rubygems:probe:search-page-size
+service: rubygems
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/search.json, query: {query: rails, per_page: "100"}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: "$[29].name", exists: true}
+  - {step: 1, json_path: "$[30].name", exists: false}
