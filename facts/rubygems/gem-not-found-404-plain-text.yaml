@@ -1,0 +1,30 @@
+id: af:rubygems:gem-not-found-404-plain-text
+service: rubygems
+kind: error_meaning
+target:
+  surface: http
+  method: GET
+  path_template: "/api/v1/gems/{gem}"
+signal:
+  status: 404
+  error_string: "This rubygem could not be found."
+  normalized: "this rubygem could not be found."
+claim: "GET /api/v1/gems/{gem}.json for a gem that does not exist returns HTTP 404 with a text/plain body \"This rubygem could not be found.\", not JSON: a JSON parser fails on it."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:rubygems:probe:gem-not-found
+  first_seen: 2026-11-30T13:00:03Z
+  last_confirmed: 2026-11-30T13:00:30Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

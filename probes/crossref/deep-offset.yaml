@@ -1,0 +1,8 @@
+id: af:crossref:probe:deep-offset
+service: crossref
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /works, query: {offset: "10001", rows: "1"}}
+assert:
+  - {step: 1, status: 400}

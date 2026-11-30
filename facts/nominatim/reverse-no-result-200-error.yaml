@@ -1,0 +1,30 @@
+id: af:nominatim:reverse-no-result-200-error
+service: nominatim
+kind: silent_behavior
+target:
+  surface: http
+  method: GET
+  path_template: "/reverse"
+signal:
+  status: 200
+  error_string: "Unable to geocode"
+  normalized: "unable to geocode"
+claim: "GET /reverse?format=json for a point with no address (open ocean) returns HTTP 200 with {\"error\": \"Unable to geocode\"}: a string error field, not an HTTP error."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:nominatim:probe:reverse-in-ocean
+  first_seen: 2026-11-30T13:01:14Z
+  last_confirmed: 2026-11-30T13:03:10Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

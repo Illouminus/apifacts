@@ -1,15 +1,19 @@
 # Show HN launch package
 
-Status: **draft, not published.** Nothing here goes out before the maintainer's decision on the
-adoption gate of 2026-11-30. The post is submitted by the maintainer, from his own account.
+Status: **draft, not published.** The adoption gate of 2026-11-30 passed with "continue"; the post
+waits for the maintainer's go on text and date. The post is submitted by the maintainer, from his own
+account.
 
 Written 2026-11-23 against `main` at `663cc5f`: 15 services, 211 facts (`docs/PROJECT.md`,
 "Measured"). External `check()` callers on 2026-11-23: 0 (weekly digest, week 47).
 
+Updated 2026-11-30 after the keyless wave (section 1, "Wave of 2026-11-30"): 25 services, 254 facts
+on the branch of that wave; the gate of 2026-11-30 was "continue" (maintainer).
+
 ## 1. Registry to ~30 services before the post
 
-The post only works if a reader's first `check()` against an API they use returns a fact. Today the
-registry covers 15 services; 11 declare auth and 7 of them need a real key (Stripe, Salesforce,
+The post only works if a reader's first `check()` against an API they use returns a fact. As of 2026-11-23 the
+registry covered 15 services; 11 declare auth and 7 of them need a real key (Stripe, Salesforce,
 Google Workspace, ...), which a reader cannot reproduce in 30 seconds. The additions below are all **keyless**: anonymous GETs,
 reproducible by anyone with `curl`, probed by the existing runner with `auth: {kind: none}` (same
 shape as `services/pypi.yaml` and `services/npm-registry.yaml`).
@@ -44,9 +48,24 @@ goes in the same PR as the service, with the maintainer's go-ahead.
 | 14 | Crossref (`crossref`) | api.crossref.org | 404 is plain text `Resource not found.`; deep paging needs `cursor`; polite pool via `mailto` | Crossref REST API etiquette | 2 |
 | 15 | Hacker News API (`hacker-news`) | hacker-news.firebaseio.com, hn.algolia.com | missing item is HTTP 200 with `null`; Algolia `hitsPerPage` cap 1000 total | HN API README; Algolia HN Search terms | 2 |
 
-Total: about 34.5 agent-hours, no keys, no money. All 15 are new probes ("probe needed"); none exists in
-`probes/` today. Order: 9, 4, 1, 2, 3 first (largest agent audiences), the rest as time allows. 25
+Total: about 34.5 agent-hours, no keys, no money. All 15 are new probes ("probe needed"); none existed in
+`probes/` on 2026-11-23. Order: 9, 4, 1, 2, 3 first (largest agent audiences), the rest as time allows. 25
 services is the floor for posting (D-092: 25–30), so the post can go with 10 of the 15.
+
+### Wave of 2026-11-30
+
+Done, 10 services, 43 facts, all `verified:server:prod` from the `illouminus` vantage: wikipedia (6),
+crates-io (6), rubygems (5), hacker-news (4), arxiv (3), crossref (4), nominatim (4), open-meteo (4),
+docker-hub (4, registry-1.docker.io only: the token dance on auth.docker.io is a second base URL),
+wikidata (3, the SPARQL endpoint only).
+
+Not done:
+
+- `maven-central`: search.maven.org answers 403 with an HTML page to every request from the probe
+  host (datacenter IP), so no probe can pass there; needs another vantage or repo1.maven.org paths.
+- `go-proxy`, `osv`, `deps-dev`: need new `SEED_HOSTS` entries (sensitive zone), left for a PR with
+  the maintainer's go-ahead.
+- `huggingface`: not started (time).
 
 Out of the list on purpose: APIs that now need a key for any call (CoinGecko, exchangerate.host,
 Reddit JSON since 2023 policy changes, Twitter/X).
@@ -88,13 +107,13 @@ First comment (author), plain text, posted right after submission:
 > a normalized observation is stored (no bodies, headers, query strings or raw IPs). Enough
 > independent observations turn into a draft fact that a probe then has to confirm.
 >
-> Today: N services (GitHub, PyPI, npm, Stripe, ...) and M facts. Code MIT, data
+> Today: 25 services (GitHub, PyPI, npm, Wikipedia, Docker Hub, crates.io, ...) and 254 facts. Code MIT, data
 > CC BY 4.0: https://github.com/Illouminus/apifacts
 >
 > What I would like to know: which API burns your agent's tokens most often? That decides the
 > next probes.
 
-Before posting, replace N and M with `/v0/services` numbers of that day (the named services too:
+Before posting, check the two numbers against `/v0/services` of that day (the named services too:
 only those already live there), and run the `uvx` line from
 a clean machine: the answer must be the fact `https://apifacts.dev/pypi/json-trailing-slash-301`
 (checked 2026-11-23 online and with `uvx --from apifacts==0.3.0 ... --offline`; `--offline` from a
@@ -105,7 +124,7 @@ HN guidelines for Show HN: the thing must be usable now without signup, and it i
 
 ## 3. Plan
 
-- **Precondition:** maintainer's "yes" on the 2026-11-30 gate; at least 25 services on `main` and
+- **Precondition:** maintainer's "yes" on the 2026-11-30 gate (given: "continue"); at least 25 services on `main` and
   live on `/v0/services`; repository public (it is: `Illouminus/apifacts`).
 - **Date:** Tuesday 2026-12-08 or Wednesday 2026-12-09, submitted between 15:00 and 17:00 UTC
   (US morning, EU afternoon). Fallback: Tuesday–Thursday of the following week. Not on a Monday or

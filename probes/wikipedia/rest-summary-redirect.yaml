@@ -1,0 +1,9 @@
+id: af:wikipedia:probe:rest-summary-redirect
+service: wikipedia
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/rest_v1/page/summary/UK}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.titles.canonical, equals: United_Kingdom}

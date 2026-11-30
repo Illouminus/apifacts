@@ -1,0 +1,28 @@
+id: af:open-meteo:latitude-out-of-range-400
+service: open-meteo
+kind: error_meaning
+target:
+  surface: http
+  method: GET
+  path_template: "/v1/forecast"
+signal:
+  status: 400
+claim: "GET /v1/forecast with a latitude outside -90..90 returns HTTP 400 with {\"error\": true, \"reason\": \"Latitude must be in range of -90 to 90°. Given: ...\"}: error is a boolean and the message is in reason."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:open-meteo:probe:latitude-out-of-range
+  first_seen: 2026-11-30T13:01:14Z
+  last_confirmed: 2026-11-30T13:03:13Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

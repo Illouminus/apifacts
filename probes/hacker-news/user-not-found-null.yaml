@@ -1,0 +1,10 @@
+id: af:hacker-news:probe:user-not-found-null
+service: hacker-news
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v0/user/agentfactsnosuchuser.json}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $, equals: null}
+  - {step: 1, body_contains: "null"}

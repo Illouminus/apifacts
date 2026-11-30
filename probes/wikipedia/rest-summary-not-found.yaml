@@ -1,0 +1,10 @@
+id: af:wikipedia:probe:rest-summary-not-found
+service: wikipedia
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/rest_v1/page/summary/Agent_facts_probe_no_such_page}
+assert:
+  - {step: 1, status: 404}
+  - {step: 1, header: Content-Type, matches: "^application/json"}
+  - {step: 1, json_path: $.type, exists: true}

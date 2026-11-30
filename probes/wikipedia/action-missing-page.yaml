@@ -1,0 +1,13 @@
+id: af:wikipedia:probe:action-missing-page
+service: wikipedia
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /w/api.php, query: {action: query, titles: Agent facts probe no such page, format: json, formatversion: "2"}}
+  - {do: http, method: GET, path: /w/api.php, query: {action: query, titles: Agent facts probe no such page, format: json}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: "$.query.pages[0].missing", equals: true}
+  - {step: 2, status: 200}
+  - {step: 2, body_contains: '"-1":{"ns":0'}
+  - {step: 2, body_contains: '"missing":""'}

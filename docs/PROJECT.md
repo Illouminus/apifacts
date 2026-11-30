@@ -39,18 +39,20 @@ Not built: the jest plugin and a client sandbox for `verified:client` facts (spe
 
 | What | Value | Date | Source |
 |------|-------|------|--------|
-| Services registered | 15 | 2026-11-21 | `services/*.yaml` |
-| Facts | 211 | 2026-11-21 | `facts/**/*.yaml` |
-| Facts by status | verified:server:prod 135 · verified:server:sandbox 38 · official 37 · stale 1 · reported 0 | 2026-11-21 | `status:` in `facts/` |
-| Facts by kind | error_meaning 69 · silent_behavior 52 · auth_quirk 35 · rate_limit 20 · deprecation 12 · pagination 11 · schema_drift 4 · availability 3 · breaking_change 3 · latency_profile 1 · sandbox_divergence 1 | 2026-11-21 | `kind:` in `facts/` |
-| Probe files | 140 in 15 services | 2026-11-21 | `probes/**/*.yaml` |
-| Generated pages | 308 Markdown files | 2026-11-21 | `pages/` |
+| Services registered | 25 | 2026-11-30 | `services/*.yaml` |
+| Facts | 254 | 2026-11-30 | `facts/**/*.yaml` |
+| Facts by status | verified:server:prod 178 · verified:server:sandbox 38 · official 37 · stale 1 · reported 0 | 2026-11-30 | `status:` in `facts/` |
+| Facts by kind | error_meaning 87 · silent_behavior 69 · auth_quirk 37 · rate_limit 21 · pagination 16 · deprecation 12 · schema_drift 4 · availability 3 · breaking_change 3 · latency_profile 1 · sandbox_divergence 1 | 2026-11-30 | `kind:` in `facts/` |
+| Probe files | 183 in 25 services | 2026-11-30 | `probes/**/*.yaml` |
+| Generated pages | 367 Markdown files | 2026-11-30 | `pages/` |
 | Test files | 82 | 2026-11-21 | `tests/`, `plugins/pytest/tests/` |
 | Live API | `/healthz` ok, `registry_version` 2026-11-15; `/v0/services` 15 services, 211 facts | 2026-11-21 | `https://apifacts.dev` |
 
-Facts per service (2026-11-21, `facts/<service>/`): github 29 · stripe 26 · google-sheets 20 ·
+Facts per service (2026-11-30, `facts/<service>/`): github 29 · stripe 26 · google-sheets 20 ·
 google-firestore 18 · salesforce 18 · google-gemini 17 · pypi 16 · telegram 16 · google-calendar 14 ·
-solana 14 · anthropic 5 · npm-registry 5 · openai 5 · linear 4 · resend 4.
+solana 14 · crates-io 6 · wikipedia 6 · anthropic 5 · npm-registry 5 · openai 5 · rubygems 5 ·
+crossref 4 · docker-hub 4 · hacker-news 4 · linear 4 · nominatim 4 · open-meteo 4 · resend 4 ·
+arxiv 3 · wikidata 3.
 
 Usage (external `check()` callers, downloads, readers): not measured in this repository; the
 weekly digest computes it on the host (`ops/README.md`, "Adoption", "Readers").

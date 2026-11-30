@@ -1,0 +1,27 @@
+# Wikidata Query Service (SPARQL endpoint on query.wikidata.org), keyless. The WDQS user manual
+# and the Wikimedia User-Agent policy ask for an identifying User-Agent and limit each client to
+# 60 s of query time a minute; probes are a few tiny anonymous GETs per template per 30 min.
+key: wikidata
+name: Wikidata Query Service (SPARQL)
+hosts: [query.wikidata.org]
+doc_hosts: [www.mediawiki.org, www.wikidata.org]
+surfaces:
+  http:
+    base_url: https://query.wikidata.org
+    templates:
+      - {method: GET, path: /sparql}
+      - {method: POST, path: /sparql}
+      - {method: GET, path: /bigdata/namespace/wdq/sparql}
+    signal_fields:
+      - status
+      - content-type
+      - retry-after
+dimensions:
+  env: {prod: https://query.wikidata.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual#Query_limits
+probe_budget: {per_template_seconds: 1800}

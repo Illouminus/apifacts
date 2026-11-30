@@ -1,0 +1,28 @@
+id: af:wikidata:sparql-format-json
+service: wikidata
+kind: silent_behavior
+target:
+  surface: http
+  method: GET
+  path_template: "/sparql"
+signal:
+  status: 200
+claim: "GET /sparql?query=...&format=json returns application/sparql-results+json where every binding value is a string inside {type, value}: the integer 1 comes back as \"1\"."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:wikidata:probe:format-json
+  first_seen: 2026-11-30T13:03:49Z
+  last_confirmed: 2026-11-30T13:05:05Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

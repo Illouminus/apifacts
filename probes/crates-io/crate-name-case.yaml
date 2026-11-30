@@ -1,0 +1,9 @@
+id: af:crates-io:probe:crate-name-case
+service: crates-io
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/crates/Serde}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.crate.name, equals: serde}

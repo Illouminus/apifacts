@@ -1,0 +1,28 @@
+id: af:crates-io:crate-name-dash-underscore-same
+service: crates-io
+kind: silent_behavior
+target:
+  surface: http
+  method: GET
+  path_template: "/api/v1/crates/{crate}"
+signal:
+  status: 200
+claim: "GET /api/v1/crates/{crate} treats - and _ as the same character: serde-json answers HTTP 200 with the crate serde_json (crate.name), no redirect."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:crates-io:probe:crate-dash-underscore
+  first_seen: 2026-11-30T12:57:00Z
+  last_confirmed: 2026-11-30T12:58:54Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

@@ -1,0 +1,12 @@
+id: af:wikipedia:probe:action-maxlag
+service: wikipedia
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /w/api.php, query: {action: query, meta: siteinfo, format: json, maxlag: "-1"}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, header: MediaWiki-API-Error, equals: maxlag}
+  - {step: 1, header: Retry-After, equals: "5"}
+  - {step: 1, header: X-Database-Lag, present: true}
+  - {step: 1, json_path: $.error.code, equals: maxlag}

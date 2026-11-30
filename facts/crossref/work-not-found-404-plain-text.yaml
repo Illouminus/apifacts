@@ -1,0 +1,30 @@
+id: af:crossref:work-not-found-404-plain-text
+service: crossref
+kind: error_meaning
+target:
+  surface: http
+  method: GET
+  path_template: "/works/{prefix}/{suffix}"
+signal:
+  status: 404
+  error_string: "Resource not found."
+  normalized: "resource not found."
+claim: "GET /works/{doi} for a DOI Crossref does not know returns HTTP 404 with the text/plain body \"Resource not found.\", not the JSON message envelope."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: none_known, reason_kind: by_design}
+status: verified:server:prod
+evidence:
+  probe: af:crossref:probe:work-not-found
+  first_seen: 2026-11-30T13:01:14Z
+  last_confirmed: 2026-11-30T13:03:08Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]

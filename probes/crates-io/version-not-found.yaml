@@ -1,0 +1,9 @@
+id: af:crates-io:probe:version-not-found
+service: crates-io
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/crates/serde/0.0.0-agentfacts}
+assert:
+  - {step: 1, status: 404}
+  - {step: 1, json_path: "$.errors[0].detail", contains: "does not have a version"}
