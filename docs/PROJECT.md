@@ -41,7 +41,7 @@ Not built: the jest plugin and a client sandbox for `verified:client` facts (spe
 |------|-------|------|--------|
 | Services registered | 25 | 2026-11-30 | `services/*.yaml` |
 | Facts | 254 | 2026-11-30 | `facts/**/*.yaml` |
-| Facts by status | verified:server:prod 178 · verified:server:sandbox 38 · official 37 · stale 1 · reported 0 | 2026-11-30 | `status:` in `facts/` |
+| Facts by status | verified:server:prod 177 · verified:server:sandbox 38 · official 37 · stale 2 · reported 0 | 2026-11-30 | `status:` in `facts/` |
 | Facts by kind | error_meaning 87 · silent_behavior 69 · auth_quirk 37 · rate_limit 21 · pagination 16 · deprecation 12 · schema_drift 4 · availability 3 · breaking_change 3 · latency_profile 1 · sandbox_divergence 1 | 2026-11-30 | `kind:` in `facts/` |
 | Probe files | 183 in 25 services | 2026-11-30 | `probes/**/*.yaml` |
 | Generated pages | 367 Markdown files | 2026-11-30 | `pages/` |
