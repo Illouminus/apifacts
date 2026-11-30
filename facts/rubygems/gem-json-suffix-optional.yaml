@@ -7,7 +7,7 @@ target:
   path_template: "/api/v1/gems/{gem}"
 signal:
   status: 200
-claim: "GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, the same document as /api/v1/gems/{gem}.json."
+claim: "GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, not a 404 or an HTML page."
 dimensions:
   env: prod
   account_state: anonymous

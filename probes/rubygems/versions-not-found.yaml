@@ -7,3 +7,4 @@ steps:
 assert:
   - {step: 1, status: 404}
   - {step: 1, header: Content-Type, matches: "^text/plain"}
+  - {step: 1, body_contains: "This rubygem could not be found."}

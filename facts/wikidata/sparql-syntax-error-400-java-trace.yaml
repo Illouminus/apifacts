@@ -7,7 +7,7 @@ target:
   path_template: "/sparql"
 signal:
   status: 400
-claim: "GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException, several KB), even when format=json is asked."
+claim: "GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException), even when format=json is asked."
 dimensions:
   env: prod
   account_state: anonymous

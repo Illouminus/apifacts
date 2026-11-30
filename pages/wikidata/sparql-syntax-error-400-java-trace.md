@@ -1,4 +1,4 @@
-# GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException, several KB), even when format=json is asked.
+# GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException), even when format=json is asked.
 
 **Wikidata Query Service (SPARQL) · GET /sparql · HTTP 400**
 

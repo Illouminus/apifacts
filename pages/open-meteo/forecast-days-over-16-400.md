@@ -22,7 +22,8 @@ Response (only what the probe asserts; other fields omitted):
 HTTP 400
 
 {
-  "reason": "…Forecast days…"
+  "reason": "…Forecast days…",
+  "error": true
 }
 ```
 

@@ -12,16 +12,8 @@ Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026
 
 What probe [`af:crates-io:probe:crate-name-case`](../../probes/crates-io/crate-name-case.yaml) sends (prod) and what it checks in the answer.
 
-Step 1 → HTTP 200:
-
 ```http
 GET https://crates.io/api/v1/crates/Serde
-```
-
-Step 2 → HTTP 200:
-
-```http
-GET https://crates.io/api/v1/crates/serde_json
 ```
 
 Response (only what the probe asserts; other fields omitted):
@@ -31,7 +23,7 @@ HTTP 200
 
 {
   "crate": {
-    "name": "serde_json"
+    "name": "serde"
   }
 }
 ```

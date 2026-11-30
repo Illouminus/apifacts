@@ -6,3 +6,5 @@ steps:
   - {do: http, method: GET, path: /journals/0000-0000}
 assert:
   - {step: 1, status: 404}
+  - {step: 1, header: Content-Type, matches: "^text/plain"}
+  - {step: 1, body_contains: "Resource not found."}

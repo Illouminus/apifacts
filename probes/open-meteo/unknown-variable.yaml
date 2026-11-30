@@ -7,3 +7,4 @@ steps:
 assert:
   - {step: 1, status: 400}
   - {step: 1, json_path: $.reason, contains: agentfacts_no_such_var}
+  - {step: 1, json_path: $.error, equals: true}

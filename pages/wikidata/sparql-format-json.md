@@ -47,7 +47,7 @@ Observations: none from reporters yet.
 
 ## Related errors
 
-- [GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException, several KB), even when format=json is asked.](sparql-syntax-error-400-java-trace.md) · GET /sparql · HTTP 400
+- [GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException), even when format=json is asked.](sparql-syntax-error-400-java-trace.md) · GET /sparql · HTTP 400
 
 ## Machine access
 

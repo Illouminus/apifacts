@@ -20,8 +20,6 @@ Response (only what the probe asserts; other fields omitted):
 
 ```http
 HTTP 200
-
-body contains "null"
 ```
 
 ## Dimensions

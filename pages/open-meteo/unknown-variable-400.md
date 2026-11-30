@@ -22,7 +22,8 @@ Response (only what the probe asserts; other fields omitted):
 HTTP 400
 
 {
-  "reason": "…agentfacts_no_such_var…"
+  "reason": "…agentfacts_no_such_var…",
+  "error": true
 }
 ```
 

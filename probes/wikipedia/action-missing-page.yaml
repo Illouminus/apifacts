@@ -10,3 +10,4 @@ assert:
   - {step: 1, json_path: "$.query.pages[0].missing", equals: true}
   - {step: 2, status: 200}
   - {step: 2, body_contains: '"-1":{"ns":0'}
+  - {step: 2, body_contains: '"missing":""'}

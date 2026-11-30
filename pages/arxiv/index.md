@@ -8,7 +8,7 @@ Hosts: `export.arxiv.org` · 3 facts
 
 ## Silent behavior
 
-- ✅ verified:server:prod · [GET /api/query always answers application/atom+xml; there is no JSON output format to ask for.](atom-only-no-json.md) · GET /api/query · env prod
+- ✅ verified:server:prod · [GET /api/query always answers application/atom+xml; asking for JSON (format=json, Accept: application/json) still gets Atom.](atom-only-no-json.md) · GET /api/query · env prod
 - ✅ verified:server:prod · [GET /api/query with a search_query that matches nothing returns HTTP 200 with an Atom feed of zero entries and opensearch:totalResults 0, not a 404.](no-match-empty-feed-200.md) · GET /api/query · env prod
 
 ---

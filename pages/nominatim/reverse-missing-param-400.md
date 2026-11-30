@@ -25,7 +25,7 @@ HTTP 400
 
 {
   "error": {
-    "message": "…"
+    "message": "Parameter 'lat' missing."
   }
 }
 ```

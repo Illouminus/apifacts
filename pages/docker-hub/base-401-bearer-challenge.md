@@ -27,7 +27,8 @@ WWW-Authenticate: <matches ^Bearer realm="https://auth\.docker\.io/token">
 {
   "errors": [
     {
-      "code": "UNAUTHORIZED"
+      "code": "UNAUTHORIZED",
+      "message": "authentication required"
     }
   ]
 }

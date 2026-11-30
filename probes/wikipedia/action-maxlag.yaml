@@ -7,5 +7,6 @@ steps:
 assert:
   - {step: 1, status: 200}
   - {step: 1, header: MediaWiki-API-Error, equals: maxlag}
-  - {step: 1, header: Retry-After, present: true}
+  - {step: 1, header: Retry-After, equals: "5"}
+  - {step: 1, header: X-Database-Lag, present: true}
   - {step: 1, json_path: $.error.code, equals: maxlag}

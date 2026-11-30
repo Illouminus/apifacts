@@ -4,6 +4,9 @@ env: prod
 account_state: anonymous
 steps:
   - {do: http, method: GET, path: /api/query, query: {id_list: "1706.03762"}}
+  - {do: http, method: GET, path: /api/query, query: {id_list: "1706.03762", format: json}, headers: {Accept: application/json}}
 assert:
   - {step: 1, status: 200}
   - {step: 1, header: Content-Type, matches: "^application/atom\\+xml"}
+  - {step: 2, status: 200}
+  - {step: 2, header: Content-Type, matches: "^application/atom\\+xml"}

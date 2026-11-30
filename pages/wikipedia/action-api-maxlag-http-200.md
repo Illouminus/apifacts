@@ -21,7 +21,8 @@ Response (only what the probe asserts; other fields omitted):
 ```http
 HTTP 200
 MediaWiki-API-Error: maxlag
-Retry-After: …
+Retry-After: 5
+X-Database-Lag: …
 
 {
   "error": {

@@ -9,7 +9,7 @@ Hosts: `rubygems.org` · 5 facts
 
 ## Silent behavior
 
-- ✅ verified:server:prod · [GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, the same document as /api/v1/gems/{gem}.json.](gem-json-suffix-optional.md) · GET /api/v1/gems/{gem} · env prod
+- ✅ verified:server:prod · [GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, not a 404 or an HTML page.](gem-json-suffix-optional.md) · GET /api/v1/gems/{gem} · env prod
 - ✅ verified:server:prod · [GET /api/v1/versions/{gem}/latest.json for a gem that does not exist returns HTTP 200 with {"version": "unknown"}, not a 404: check the version value.](latest-version-unknown-200.md) · GET /api/v1/versions/{gem}/latest.json · env prod
 
 ## Pagination

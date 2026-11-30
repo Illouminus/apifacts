@@ -22,6 +22,9 @@ Response (only what the probe asserts; other fields omitted):
 
 ```http
 HTTP 404
+Content-Type: <matches ^text/plain>
+
+body contains "Resource not found."
 ```
 
 ## Dimensions

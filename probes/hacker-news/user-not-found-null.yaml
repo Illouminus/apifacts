@@ -6,4 +6,4 @@ steps:
   - {do: http, method: GET, path: /v0/user/agentfactsnosuchuser.json}
 assert:
   - {step: 1, status: 200}
-  - {step: 1, body_contains: "null"}
+  - {step: 1, json_path: $, equals: null}

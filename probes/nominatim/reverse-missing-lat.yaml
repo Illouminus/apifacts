@@ -6,4 +6,4 @@ steps:
   - {do: http, method: GET, path: /reverse, query: {lon: "2.35", format: json}}
 assert:
   - {step: 1, status: 400}
-  - {step: 1, json_path: $.error.message, exists: true}
+  - {step: 1, json_path: $.error.message, equals: "Parameter 'lat' missing."}

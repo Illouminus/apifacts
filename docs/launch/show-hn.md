@@ -1,7 +1,8 @@
 # Show HN launch package
 
-Status: **draft, not published.** Nothing here goes out before the maintainer's decision on the
-adoption gate of 2026-11-30. The post is submitted by the maintainer, from his own account.
+Status: **draft, not published.** The adoption gate of 2026-11-30 passed with "continue"; the post
+waits for the maintainer's go on text and date. The post is submitted by the maintainer, from his own
+account.
 
 Written 2026-11-23 against `main` at `663cc5f`: 15 services, 211 facts (`docs/PROJECT.md`,
 "Measured"). External `check()` callers on 2026-11-23: 0 (weekly digest, week 47).
@@ -11,8 +12,8 @@ on the branch of that wave; the gate of 2026-11-30 was "continue" (maintainer).
 
 ## 1. Registry to ~30 services before the post
 
-The post only works if a reader's first `check()` against an API they use returns a fact. Today the
-registry covers 15 services; 11 declare auth and 7 of them need a real key (Stripe, Salesforce,
+The post only works if a reader's first `check()` against an API they use returns a fact. As of 2026-11-23 the
+registry covered 15 services; 11 declare auth and 7 of them need a real key (Stripe, Salesforce,
 Google Workspace, ...), which a reader cannot reproduce in 30 seconds. The additions below are all **keyless**: anonymous GETs,
 reproducible by anyone with `curl`, probed by the existing runner with `auth: {kind: none}` (same
 shape as `services/pypi.yaml` and `services/npm-registry.yaml`).
@@ -47,8 +48,8 @@ goes in the same PR as the service, with the maintainer's go-ahead.
 | 14 | Crossref (`crossref`) | api.crossref.org | 404 is plain text `Resource not found.`; deep paging needs `cursor`; polite pool via `mailto` | Crossref REST API etiquette | 2 |
 | 15 | Hacker News API (`hacker-news`) | hacker-news.firebaseio.com, hn.algolia.com | missing item is HTTP 200 with `null`; Algolia `hitsPerPage` cap 1000 total | HN API README; Algolia HN Search terms | 2 |
 
-Total: about 34.5 agent-hours, no keys, no money. All 15 are new probes ("probe needed"); none exists in
-`probes/` today. Order: 9, 4, 1, 2, 3 first (largest agent audiences), the rest as time allows. 25
+Total: about 34.5 agent-hours, no keys, no money. All 15 are new probes ("probe needed"); none existed in
+`probes/` on 2026-11-23. Order: 9, 4, 1, 2, 3 first (largest agent audiences), the rest as time allows. 25
 services is the floor for posting (D-092: 25–30), so the post can go with 10 of the 15.
 
 ### Wave of 2026-11-30
@@ -123,7 +124,7 @@ HN guidelines for Show HN: the thing must be usable now without signup, and it i
 
 ## 3. Plan
 
-- **Precondition:** maintainer's "yes" on the 2026-11-30 gate; at least 25 services on `main` and
+- **Precondition:** maintainer's "yes" on the 2026-11-30 gate (given: "continue"); at least 25 services on `main` and
   live on `/v0/services`; repository public (it is: `Illouminus/apifacts`).
 - **Date:** Tuesday 2026-12-08 or Wednesday 2026-12-09, submitted between 15:00 and 17:00 UTC
   (US morning, EU afternoon). Fallback: Tuesday–Thursday of the following week. Not on a Monday or

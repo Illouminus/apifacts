@@ -23,6 +23,14 @@ Response (only what the probe asserts; other fields omitted):
 ```http
 HTTP 401
 WWW-Authenticate: <matches scope="repository:library/alpine:pull">
+
+{
+  "errors": [
+    {
+      "message": "authentication required"
+    }
+  ]
+}
 ```
 
 ## Dimensions

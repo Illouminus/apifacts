@@ -4,7 +4,7 @@ Hosts: `query.wikidata.org` · 3 facts
 
 ## Error meanings
 
-- ✅ verified:server:prod · [GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException, several KB), even when format=json is asked.](sparql-syntax-error-400-java-trace.md) · GET /sparql · env prod
+- ✅ verified:server:prod · [GET /sparql with a malformed query returns HTTP 400 with a text/plain body that is a Java stack trace (org.openrdf.query.MalformedQueryException), even when format=json is asked.](sparql-syntax-error-400-java-trace.md) · GET /sparql · env prod
 
 ## Silent behavior
 

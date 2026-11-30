@@ -26,7 +26,8 @@ HTTP 401
 {
   "errors": [
     {
-      "code": "UNAUTHORIZED"
+      "code": "UNAUTHORIZED",
+      "message": "authentication required"
     }
   ]
 }

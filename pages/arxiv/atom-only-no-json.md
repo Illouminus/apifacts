@@ -1,4 +1,4 @@
-# GET /api/query always answers application/atom+xml; there is no JSON output format to ask for.
+# GET /api/query always answers application/atom+xml; asking for JSON (format=json, Accept: application/json) still gets Atom.
 
 **arXiv API · GET /api/query · HTTP 200**
 
@@ -12,8 +12,17 @@ Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026
 
 What probe [`af:arxiv:probe:content-type-atom`](../../probes/arxiv/content-type-atom.yaml) sends (prod) and what it checks in the answer.
 
+Step 1 → HTTP 200:
+
 ```http
 GET https://export.arxiv.org/api/query?id_list=1706.03762
+```
+
+Step 2 → HTTP 200:
+
+```http
+GET https://export.arxiv.org/api/query?id_list=1706.03762&format=json
+Accept: application/json
 ```
 
 Response (only what the probe asserts; other fields omitted):

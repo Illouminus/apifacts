@@ -20,8 +20,7 @@ Response (only what the probe asserts; other fields omitted):
 
 ```http
 HTTP 200
-
-body contains "[]"
+Content-Length: 2
 ```
 
 ## Dimensions

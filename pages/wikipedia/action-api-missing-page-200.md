@@ -30,6 +30,7 @@ Response (only what the probe asserts; other fields omitted):
 HTTP 200
 
 body contains "\"-1\":{\"ns\":0"
+body contains "\"missing\":\"\""
 ```
 
 ## In your code

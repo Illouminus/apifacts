@@ -6,4 +6,5 @@ steps:
   - {do: http, method: GET, path: /search, query: {q: agentfactsnosuchplacexyz, format: json}}
 assert:
   - {step: 1, status: 200}
-  - {step: 1, body_contains: "[]"}
+  - {step: 1, json_path: "$[0]", exists: false}
+  - {step: 1, header: Content-Length, equals: "2"}

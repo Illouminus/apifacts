@@ -7,7 +7,7 @@ target:
   path_template: "/api/query"
 signal:
   status: 200
-claim: "GET /api/query always answers application/atom+xml; there is no JSON output format to ask for."
+claim: "GET /api/query always answers application/atom+xml; asking for JSON (format=json, Accept: application/json) still gets Atom."
 dimensions:
   env: prod
   account_state: anonymous

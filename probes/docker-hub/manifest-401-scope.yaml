@@ -7,3 +7,4 @@ steps:
 assert:
   - {step: 1, status: 401}
   - {step: 1, header: WWW-Authenticate, matches: "scope=\"repository:library/alpine:pull\""}
+  - {step: 1, json_path: "$.errors[0].message", equals: authentication required}

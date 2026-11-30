@@ -1,4 +1,4 @@
-# GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, the same document as /api/v1/gems/{gem}.json.
+# GET /api/v1/gems/{gem} without the documented .json suffix also returns HTTP 200 with application/json, not a 404 or an HTML page.
 
 **RubyGems.org · GET /api/v1/gems/{gem} · HTTP 200**
 
