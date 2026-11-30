@@ -6,6 +6,9 @@ adoption gate of 2026-11-30. The post is submitted by the maintainer, from his o
 Written 2026-11-23 against `main` at `663cc5f`: 15 services, 211 facts (`docs/PROJECT.md`,
 "Measured"). External `check()` callers on 2026-11-23: 0 (weekly digest, week 47).
 
+Updated 2026-11-30 after the keyless wave (section 1, "Wave of 2026-11-30"): 25 services, 254 facts
+on the branch of that wave; the gate of 2026-11-30 was "continue" (maintainer).
+
 ## 1. Registry to ~30 services before the post
 
 The post only works if a reader's first `check()` against an API they use returns a fact. Today the
@@ -48,6 +51,21 @@ Total: about 34.5 agent-hours, no keys, no money. All 15 are new probes ("probe 
 `probes/` today. Order: 9, 4, 1, 2, 3 first (largest agent audiences), the rest as time allows. 25
 services is the floor for posting (D-092: 25–30), so the post can go with 10 of the 15.
 
+### Wave of 2026-11-30
+
+Done, 10 services, 43 facts, all `verified:server:prod` from the `illouminus` vantage: wikipedia (6),
+crates-io (6), rubygems (5), hacker-news (4), arxiv (3), crossref (4), nominatim (4), open-meteo (4),
+docker-hub (4, registry-1.docker.io only: the token dance on auth.docker.io is a second base URL),
+wikidata (3, the SPARQL endpoint only).
+
+Not done:
+
+- `maven-central`: search.maven.org answers 403 with an HTML page to every request from the probe
+  host (datacenter IP), so no probe can pass there; needs another vantage or repo1.maven.org paths.
+- `go-proxy`, `osv`, `deps-dev`: need new `SEED_HOSTS` entries (sensitive zone), left for a PR with
+  the maintainer's go-ahead.
+- `huggingface`: not started (time).
+
 Out of the list on purpose: APIs that now need a key for any call (CoinGecko, exchangerate.host,
 Reddit JSON since 2023 policy changes, Twitter/X).
 
@@ -88,13 +106,13 @@ First comment (author), plain text, posted right after submission:
 > a normalized observation is stored (no bodies, headers, query strings or raw IPs). Enough
 > independent observations turn into a draft fact that a probe then has to confirm.
 >
-> Today: N services (GitHub, PyPI, npm, Stripe, ...) and M facts. Code MIT, data
+> Today: 25 services (GitHub, PyPI, npm, Wikipedia, Docker Hub, crates.io, ...) and 254 facts. Code MIT, data
 > CC BY 4.0: https://github.com/Illouminus/apifacts
 >
 > What I would like to know: which API burns your agent's tokens most often? That decides the
 > next probes.
 
-Before posting, replace N and M with `/v0/services` numbers of that day (the named services too:
+Before posting, check the two numbers against `/v0/services` of that day (the named services too:
 only those already live there), and run the `uvx` line from
 a clean machine: the answer must be the fact `https://apifacts.dev/pypi/json-trailing-slash-301`
 (checked 2026-11-23 online and with `uvx --from apifacts==0.3.0 ... --offline`; `--offline` from a

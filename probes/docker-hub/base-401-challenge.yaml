@@ -1,0 +1,10 @@
+id: af:docker-hub:probe:base-401-challenge
+service: docker-hub
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v2/}
+assert:
+  - {step: 1, status: 401}
+  - {step: 1, header: WWW-Authenticate, matches: "^Bearer realm=\"https://auth\\.docker\\.io/token\""}
+  - {step: 1, json_path: "$.errors[0].code", equals: UNAUTHORIZED}

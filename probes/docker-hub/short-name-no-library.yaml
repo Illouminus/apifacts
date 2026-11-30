@@ -1,0 +1,9 @@
+id: af:docker-hub:probe:short-name-no-library
+service: docker-hub
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v2/alpine/manifests/latest}
+assert:
+  - {step: 1, status: 401}
+  - {step: 1, header: WWW-Authenticate, matches: "scope=\"repository:alpine:pull\""}

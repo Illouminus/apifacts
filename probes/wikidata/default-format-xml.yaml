@@ -1,0 +1,9 @@
+id: af:wikidata:probe:default-format-xml
+service: wikidata
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /sparql, query: {query: "SELECT ?x WHERE { BIND(1 AS ?x) }"}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, header: Content-Type, matches: "^application/sparql-results\\+xml"}

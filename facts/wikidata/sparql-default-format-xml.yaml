@@ -1,0 +1,28 @@
+id: af:wikidata:sparql-default-format-xml
+service: wikidata
+kind: silent_behavior
+target:
+  surface: http
+  method: GET
+  path_template: "/sparql"
+signal:
+  status: 200
+claim: "GET /sparql?query=... without a format parameter or Accept header returns application/sparql-results+xml, not JSON."
+dimensions:
+  env: prod
+  account_state: anonymous
+fixes:
+  - {action: set_param, name: format, value_source: "literal:json", location: query}
+status: verified:server:prod
+evidence:
+  probe: af:wikidata:probe:default-format-xml
+  first_seen: 2026-11-30T13:03:49Z
+  last_confirmed: 2026-11-30T13:05:04Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-11-30
+  history: [{date: 2026-11-30, change: created, by: bot}, {date: 2026-11-30, change: verified, by: bot, previous_status: reported}]
