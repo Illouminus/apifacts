@@ -1,0 +1,10 @@
+id: af:wikidata:probe:syntax-error-400
+service: wikidata
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /sparql, query: {query: "SELECT * WHERE { ?s ?p }", format: json}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, header: Content-Type, matches: "^text/plain"}
+  - {step: 1, body_contains: MalformedQueryException}

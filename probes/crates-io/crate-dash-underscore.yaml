@@ -1,0 +1,9 @@
+id: af:crates-io:probe:crate-dash-underscore
+service: crates-io
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/crates/serde-json}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.crate.name, equals: serde_json}

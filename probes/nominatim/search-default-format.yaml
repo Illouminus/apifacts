@@ -1,0 +1,9 @@
+id: af:nominatim:probe:search-default-format
+service: nominatim
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /search, query: {q: Paris}}
+assert:
+  - {step: 1, status: 302}
+  - {step: 1, header: Location, matches: "ui/search\\.html"}

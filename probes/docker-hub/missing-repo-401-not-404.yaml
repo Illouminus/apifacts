@@ -1,0 +1,10 @@
+id: af:docker-hub:probe:missing-repo-401-not-404
+service: docker-hub
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v2/agentfacts/no-such-repository/manifests/latest}
+assert:
+  - {step: 1, status: 401}
+  - {step: 1, json_path: "$.errors[0].code", equals: UNAUTHORIZED}
+  - {step: 1, json_path: "$.errors[0].message", equals: authentication required}

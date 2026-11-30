@@ -1,0 +1,9 @@
+id: af:hacker-news:probe:item-without-json-suffix
+service: hacker-news
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v0/item/8863}
+assert:
+  - {step: 1, status: 301}
+  - {step: 1, header: Location, matches: "^https://console\\.firebase\\.google\\.com/"}

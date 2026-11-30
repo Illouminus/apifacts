@@ -1,0 +1,10 @@
+id: af:crossref:probe:rows-over-limit
+service: crossref
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /works, query: {rows: "1001"}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, json_path: $.status, equals: failed}
+  - {step: 1, json_path: "$.message[0].type", exists: true}

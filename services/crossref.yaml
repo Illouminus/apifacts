@@ -1,0 +1,27 @@
+# Crossref REST API, keyless (public pool). The etiquette asks for an identifying User-Agent or
+# mailto; probes are a few anonymous GETs per template per 30 min.
+key: crossref
+name: Crossref REST API
+hosts: [api.crossref.org]
+doc_hosts: [www.crossref.org]
+surfaces:
+  http:
+    base_url: https://api.crossref.org
+    templates:
+      # A DOI holds a slash, so /works/{doi} is two segments: prefix and suffix.
+      - {method: GET, path: "/works/{prefix}/{suffix}"}
+      - {method: GET, path: /works}
+      - {method: GET, path: "/journals/{issn}"}
+    signal_fields:
+      - status
+      - message
+      - content-type
+dimensions:
+  env: {prod: https://api.crossref.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/
+probe_budget: {per_template_seconds: 1800}

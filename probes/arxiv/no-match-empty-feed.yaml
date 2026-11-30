@@ -1,0 +1,9 @@
+id: af:arxiv:probe:no-match-empty-feed
+service: arxiv
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/query, query: {search_query: "ti:agentfactsnosuchword", max_results: "1"}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, body_contains: ">0</opensearch:totalResults>"}

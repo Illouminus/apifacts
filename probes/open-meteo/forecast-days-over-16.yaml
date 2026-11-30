@@ -1,0 +1,10 @@
+id: af:open-meteo:probe:forecast-days-over-16
+service: open-meteo
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v1/forecast, query: {latitude: "48.85", longitude: "2.35", daily: temperature_2m_max, forecast_days: "30"}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, json_path: $.reason, contains: Forecast days}
+  - {step: 1, json_path: $.error, equals: true}

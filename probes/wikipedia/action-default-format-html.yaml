@@ -1,0 +1,9 @@
+id: af:wikipedia:probe:action-default-format-html
+service: wikipedia
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /w/api.php, query: {action: query, meta: siteinfo}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, header: Content-Type, matches: "^text/html"}

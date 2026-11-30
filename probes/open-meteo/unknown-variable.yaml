@@ -1,0 +1,10 @@
+id: af:open-meteo:probe:unknown-variable
+service: open-meteo
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v1/forecast, query: {latitude: "48.85", longitude: "2.35", hourly: agentfacts_no_such_var}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, json_path: $.reason, contains: agentfacts_no_such_var}
+  - {step: 1, json_path: $.error, equals: true}

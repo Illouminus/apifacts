@@ -1,0 +1,10 @@
+id: af:open-meteo:probe:latitude-out-of-range
+service: open-meteo
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /v1/forecast, query: {latitude: "999", longitude: "2.35"}}
+assert:
+  - {step: 1, status: 400}
+  - {step: 1, json_path: $.error, equals: true}
+  - {step: 1, json_path: $.reason, contains: Latitude must be in range}

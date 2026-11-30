@@ -1,0 +1,10 @@
+id: af:wikidata:probe:format-json
+service: wikidata
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /sparql, query: {query: "SELECT ?x WHERE { BIND(1 AS ?x) }", format: json}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, header: Content-Type, matches: "^application/sparql-results\\+json"}
+  - {step: 1, json_path: "$.results.bindings[0].x.value", equals: "1"}

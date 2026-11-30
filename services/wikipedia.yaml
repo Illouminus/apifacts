@@ -1,0 +1,33 @@
+# Wikipedia (English) read APIs: the MediaWiki Action API (/w/api.php) and the Wikimedia REST API
+# (/api/rest_v1), keyless. Wikimedia's API etiquette and User-Agent policy ask automated clients
+# for a descriptive User-Agent and serial requests; the runner sends one and probes a few anonymous
+# GETs per template per 30 min.
+key: wikipedia
+name: Wikipedia (MediaWiki Action API and Wikimedia REST API)
+hosts: [en.wikipedia.org]
+doc_hosts: [www.mediawiki.org, meta.wikimedia.org]
+surfaces:
+  http:
+    base_url: https://en.wikipedia.org
+    templates:
+      - {method: GET, path: /w/api.php}
+      - {method: POST, path: /w/api.php}
+      - {method: GET, path: "/api/rest_v1/page/summary/{title}"}
+      - {method: GET, path: "/api/rest_v1/page/html/{title}"}
+    signal_fields:
+      - status
+      - error_code
+      - message
+      - content-type
+      - mediawiki-api-error
+      - retry-after
+      - x-database-lag
+dimensions:
+  env: {prod: https://en.wikipedia.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://www.mediawiki.org/wiki/API:Etiquette
+probe_budget: {per_template_seconds: 1800}

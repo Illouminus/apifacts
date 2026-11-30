@@ -1,0 +1,9 @@
+id: af:rubygems:probe:gem-without-json-suffix
+service: rubygems
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/gems/rake}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, header: Content-Type, matches: "^application/json"}

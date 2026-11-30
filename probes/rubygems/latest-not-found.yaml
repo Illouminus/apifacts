@@ -1,0 +1,9 @@
+id: af:rubygems:probe:latest-not-found
+service: rubygems
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /api/v1/versions/agent-facts-probe-no-such-gem/latest.json}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.version, equals: unknown}

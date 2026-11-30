@@ -1,0 +1,29 @@
+# crates.io web API (/api/v1) and the sparse registry index (index.crates.io), keyless. The data
+# access policy allows API use at most 1 request per second with a User-Agent that identifies the
+# client; the runner sends one and probes a few anonymous GETs per template per 30 min.
+key: crates-io
+name: crates.io (Rust package registry)
+hosts: [crates.io, index.crates.io]
+doc_hosts: [doc.rust-lang.org]
+surfaces:
+  http:
+    base_url: https://crates.io
+    templates:
+      - {method: GET, path: "/api/v1/crates/{crate}"}
+      - {method: GET, path: "/api/v1/crates/{crate}/"}
+      - {method: GET, path: "/api/v1/crates/{crate}/{version}"}
+      - {method: GET, path: /api/v1/crates}
+    signal_fields:
+      - status
+      - detail
+      - content-type
+      - retry-after
+dimensions:
+  env: {prod: https://crates.io}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://crates.io/data-access
+probe_budget: {per_template_seconds: 1800}

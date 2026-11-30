@@ -1,24 +1,34 @@
 # apifacts registry
 
-Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-21 · 15 services · 211 facts.
+Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 25 services · 254 facts.
 
 | Service | Facts | ✅ verified | 🔵 official | 🟡 reported | ⚪ stale | ⛔ retracted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Claude API (Anthropic)](anthropic/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
+| [arXiv API](arxiv/index.md) | 3 | 3 | 0 | 0 | 0 | 0 |
+| [crates.io (Rust package registry)](crates-io/index.md) | 6 | 6 | 0 | 0 | 0 | 0 |
+| [Crossref REST API](crossref/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
+| [Docker Hub registry](docker-hub/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [GitHub REST API](github/index.md) | 29 | 22 | 7 | 0 | 0 | 0 |
 | [Google Calendar API](google-calendar/index.md) | 14 | 10 | 3 | 0 | 1 | 0 |
 | [Cloud Firestore (Firebase) REST API](google-firestore/index.md) | 18 | 15 | 3 | 0 | 0 | 0 |
 | [Gemini API](google-gemini/index.md) | 17 | 12 | 4 | 0 | 1 | 0 |
 | [Google Sheets API](google-sheets/index.md) | 20 | 18 | 2 | 0 | 0 | 0 |
+| [Hacker News API (Firebase)](hacker-news/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [Linear API](linear/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
+| [OpenStreetMap Nominatim](nominatim/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [npm registry](npm-registry/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
+| [Open-Meteo](open-meteo/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [OpenAI API](openai/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
 | [PyPI (Python Package Index)](pypi/index.md) | 16 | 12 | 4 | 0 | 0 | 0 |
 | [Resend](resend/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
+| [RubyGems.org](rubygems/index.md) | 5 | 5 | 0 | 0 | 0 | 0 |
 | [Salesforce Platform REST API](salesforce/index.md) | 18 | 15 | 3 | 0 | 0 | 0 |
 | [Solana JSON-RPC (public mainnet endpoint)](solana/index.md) | 14 | 11 | 3 | 0 | 0 | 0 |
 | [Stripe API](stripe/index.md) | 26 | 23 | 3 | 0 | 0 | 0 |
 | [Telegram Bot API](telegram/index.md) | 16 | 11 | 5 | 0 | 0 | 0 |
+| [Wikidata Query Service (SPARQL)](wikidata/index.md) | 3 | 3 | 0 | 0 | 0 | 0 |
+| [Wikipedia (MediaWiki Action API and Wikimedia REST API)](wikipedia/index.md) | 6 | 6 | 0 | 0 | 0 | 0 |
 
 ## Machine access
 

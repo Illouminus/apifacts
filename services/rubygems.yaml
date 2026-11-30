@@ -1,0 +1,30 @@
+# RubyGems.org read API (/api/v1), keyless. The API docs publish rate limits for anonymous use
+# (per-IP, a 429 above them); probes are a few anonymous GETs per template per 30 min.
+key: rubygems
+name: RubyGems.org
+hosts: [rubygems.org]
+doc_hosts: [guides.rubygems.org]
+surfaces:
+  http:
+    base_url: https://rubygems.org
+    # The documented paths end in .json (/api/v1/gems/rails.json); a slot fills one whole
+    # segment, so {gem} matches "rails.json" too.
+    templates:
+      - {method: GET, path: "/api/v1/gems/{gem}"}
+      - {method: GET, path: "/api/v1/versions/{gem}"}
+      - {method: GET, path: "/api/v1/versions/{gem}/latest.json"}
+      - {method: GET, path: "/api/v1/search.json"}
+    signal_fields:
+      - status
+      - message
+      - content-type
+      - retry-after
+dimensions:
+  env: {prod: https://rubygems.org}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://guides.rubygems.org/rubygems-org-rate-limits/
+probe_budget: {per_template_seconds: 1800}

@@ -1,0 +1,34 @@
+# Docker Hub registry API (registry-1.docker.io, OCI distribution v2), keyless reads. Anonymous
+# pulls are rate-limited per IP; the probes never pull: they request manifests without a token
+# and stop at the 401, a few anonymous GETs per template per 30 min.
+key: docker-hub
+name: Docker Hub registry
+hosts: [registry-1.docker.io]
+doc_hosts: [docs.docker.com, distribution.github.io]
+surfaces:
+  http:
+    base_url: https://registry-1.docker.io
+    # Official images live under library/: docker pull alpine is /v2/library/alpine/...
+    templates:
+      - {method: GET, path: /v2/}
+      - {method: GET, path: "/v2/{namespace}/{repository}/manifests/{reference}"}
+      - {method: HEAD, path: "/v2/{namespace}/{repository}/manifests/{reference}"}
+      - {method: GET, path: "/v2/{namespace}/{repository}/tags/list"}
+      - {method: GET, path: "/v2/{repository}/manifests/{reference}"}
+    signal_fields:
+      - status
+      - code
+      - message
+      - www-authenticate
+      - docker-distribution-api-version
+      - ratelimit-limit
+      - ratelimit-remaining
+dimensions:
+  env: {prod: https://registry-1.docker.io}
+  account_state: [anonymous]
+auth: {kind: none}
+tos:
+  automated_access: allowed
+  publish_measurements: allowed
+  source: https://docs.docker.com/docker-hub/usage/
+probe_budget: {per_template_seconds: 1800}

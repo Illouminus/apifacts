@@ -1,0 +1,9 @@
+id: af:nominatim:probe:reverse-in-ocean
+service: nominatim
+env: prod
+account_state: anonymous
+steps:
+  - {do: http, method: GET, path: /reverse, query: {lat: "0", lon: "-30", format: json}}
+assert:
+  - {step: 1, status: 200}
+  - {step: 1, json_path: $.error, equals: Unable to geocode}
