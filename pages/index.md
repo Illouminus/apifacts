@@ -1,6 +1,6 @@
 # apifacts registry
 
-Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-10 · 15 services · 211 facts.
+Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how its fact was established. Registry version 2026-11-30 · 16 services · 217 facts.
 
 | Service | Facts | ✅ verified | 🔵 official | 🟡 reported | ⚪ stale | ⛔ retracted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -19,6 +19,7 @@ Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how i
 | [Solana JSON-RPC (public mainnet endpoint)](solana/index.md) | 14 | 11 | 3 | 0 | 0 | 0 |
 | [Stripe API](stripe/index.md) | 26 | 23 | 3 | 0 | 0 | 0 |
 | [Telegram Bot API](telegram/index.md) | 16 | 11 | 5 | 0 | 0 | 0 |
+| [Wikipedia (MediaWiki Action API and Wikimedia REST API)](wikipedia/index.md) | 6 | 6 | 0 | 0 | 0 | 0 |
 
 ## Machine access
 
