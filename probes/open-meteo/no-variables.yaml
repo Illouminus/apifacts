@@ -8,3 +8,4 @@ assert:
   - {step: 1, status: 200}
   - {step: 1, json_path: $.hourly, exists: false}
   - {step: 1, json_path: $.daily, exists: false}
+  - {step: 1, json_path: $.latitude, exists: true}

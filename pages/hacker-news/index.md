@@ -9,7 +9,7 @@ Hosts: `hacker-news.firebaseio.com` · 4 facts
 
 ## Silent behavior
 
-- ✅ verified:server:prod · [GET /v0/item/{id} without the .json suffix returns HTTP 301 to the Firebase console (console.firebase.google.com), an HTML page, not the item.](item-without-json-suffix-301-console.md) · GET /v0/item/{id} · env prod
+- ✅ verified:server:prod · [GET /v0/item/{id} without the .json suffix returns HTTP 301 to the Firebase console (console.firebase.google.com), not the item.](item-without-json-suffix-301-console.md) · GET /v0/item/{id} · env prod
 
 ## Pagination
 

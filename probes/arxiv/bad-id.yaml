@@ -7,3 +7,5 @@ steps:
 assert:
   - {step: 1, status: 400}
   - {step: 1, body_contains: "<title>Error</title>"}
+  - {step: 1, header: Content-Type, matches: "^application/atom\\+xml"}
+  - {step: 1, body_contains: agentfacts-not-an-id}

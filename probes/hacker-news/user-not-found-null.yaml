@@ -7,3 +7,4 @@ steps:
 assert:
   - {step: 1, status: 200}
   - {step: 1, json_path: $, equals: null}
+  - {step: 1, body_contains: "null"}

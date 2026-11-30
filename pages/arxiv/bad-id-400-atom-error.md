@@ -20,8 +20,10 @@ Response (only what the probe asserts; other fields omitted):
 
 ```http
 HTTP 400
+Content-Type: <matches ^application/atom\+xml>
 
 body contains "<title>Error</title>"
+body contains "agentfacts-not-an-id"
 ```
 
 ## Dimensions

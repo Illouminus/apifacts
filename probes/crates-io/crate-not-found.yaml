@@ -7,3 +7,4 @@ steps:
 assert:
   - {step: 1, status: 404}
   - {step: 1, json_path: "$.errors[0].detail", equals: "crate `agent-facts-probe-no-such-crate` does not exist"}
+  - {step: 1, json_path: "$.errors[0].code", exists: false}

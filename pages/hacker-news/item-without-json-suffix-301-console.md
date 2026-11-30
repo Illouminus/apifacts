@@ -1,4 +1,4 @@
-# GET /v0/item/{id} without the .json suffix returns HTTP 301 to the Firebase console (console.firebase.google.com), an HTML page, not the item.
+# GET /v0/item/{id} without the .json suffix returns HTTP 301 to the Firebase console (console.firebase.google.com), not the item.
 
 **Hacker News API (Firebase) · GET /v0/item/{id} · HTTP 301**
 

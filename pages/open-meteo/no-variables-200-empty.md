@@ -20,6 +20,10 @@ Response (only what the probe asserts; other fields omitted):
 
 ```http
 HTTP 200
+
+{
+  "latitude": "…"
+}
 ```
 
 ## In your code
