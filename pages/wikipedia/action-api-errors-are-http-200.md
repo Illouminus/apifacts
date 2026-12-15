@@ -2,7 +2,7 @@
 
 **Wikipedia (MediaWiki Action API and Wikimedia REST API) · GET /w/api.php · HTTP 200 `badvalue`**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-14 · 130 confirmations from 1 vantage
 
 ## What to do
 

@@ -2,7 +2,7 @@
 
 **Wikipedia (MediaWiki Action API and Wikimedia REST API) · GET /api/rest_v1/page/summary/{title} · HTTP 404**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 254 confirmations from 1 vantage
 
 ## What to do
 

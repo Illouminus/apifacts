@@ -19,8 +19,8 @@ status: verified:server:prod
 evidence:
   probe: af:crates-io:probe:search-per-page-cap
   first_seen: 2026-11-30T12:57:00Z
-  last_confirmed: 2026-11-30T12:58:57Z
-  confirmations: 1
+  last_confirmed: 2026-12-15T01:45:59Z
+  confirmations: 481
   stale_counter: 0
   vantages: [illouminus]
 provenance:

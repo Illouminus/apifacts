@@ -20,8 +20,8 @@ status: verified:server:prod
 evidence:
   probe: af:docker-hub:probe:missing-repo-401-not-404
   first_seen: 2026-11-30T13:03:49Z
-  last_confirmed: 2026-11-30T13:05:02Z
-  confirmations: 1
+  last_confirmed: 2026-12-15T01:31:58Z
+  confirmations: 254
   stale_counter: 0
   vantages: [illouminus]
 provenance:

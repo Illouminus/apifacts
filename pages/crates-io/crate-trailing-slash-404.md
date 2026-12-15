@@ -2,7 +2,7 @@
 
 **crates.io (Rust package registry) · GET /api/v1/crates/{crate}/ · HTTP 404**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 481 confirmations from 1 vantage
 
 > GET /api/v1/crates/{crate}/ with a trailing slash returns HTTP 404 {"errors": \[{"detail": "Not Found"}\]} even for an existing crate, not a redirect.
 

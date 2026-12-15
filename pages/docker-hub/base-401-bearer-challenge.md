@@ -2,7 +2,7 @@
 
 **Docker Hub registry · GET /v2/ · HTTP 401 `UNAUTHORIZED`**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 481 confirmations from 1 vantage
 
 > GET /v2/ on registry-1.docker.io without a token returns HTTP 401 {"errors": \[{"code": "UNAUTHORIZED", ...}\]} with WWW-Authenticate: Bearer realm="https://auth.docker.io/token",service="registry.docker.io": even anonymous reads need a token fetched from that realm first.
 

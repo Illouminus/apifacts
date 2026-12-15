@@ -2,7 +2,7 @@
 
 **arXiv API · GET /api/query · HTTP 400**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 154 confirmations from 1 vantage
 
 ## What to do
 
