@@ -2,7 +2,7 @@
 
 **Gemini API · GET /v1beta/models · HTTP 200**
 
-Status: ✅ verified:server:prod · first seen 2026-10-24 · last confirmed 2026-11-21 · 332 confirmations from 2 vantages
+Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-12-02 · 332 confirmations from 2 vantages · not reproduced by the last 161 probe runs; not refuted
 
 ## What to do
 
