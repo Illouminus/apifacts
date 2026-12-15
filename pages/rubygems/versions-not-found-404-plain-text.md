@@ -2,7 +2,7 @@
 
 **RubyGems.org · GET /api/v1/versions/{gem} · HTTP 404**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 480 confirmations from 1 vantage
 
 > GET /api/v1/versions/{gem}.json for a gem that does not exist returns HTTP 404 with the text/plain body "This rubygem could not be found.", not JSON.
 

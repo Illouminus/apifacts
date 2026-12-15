@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:wikipedia:probe:action-missing-page
   first_seen: 2026-11-30T12:54:20Z
-  last_confirmed: 2026-11-30T12:55:39Z
-  confirmations: 1
+  last_confirmed: 2026-12-15T01:31:51Z
+  confirmations: 131
   stale_counter: 0
   vantages: [illouminus]
 provenance:

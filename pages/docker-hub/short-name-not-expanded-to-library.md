@@ -2,7 +2,7 @@
 
 **Docker Hub registry · GET /v2/{repository}/manifests/{reference} · HTTP 401 `UNAUTHORIZED`**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-11-30 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 481 confirmations from 1 vantage
 
 ## What to do
 
