@@ -2,9 +2,10 @@
 
 Selection is pure (no network): a probe is `not-due` while its own budget or the budget of a
 template it hits is running (invariant 6; `run_all` skips this check only), `skipped:no_key` when it
-needs a key that is not there, `deferred` past `max_probes` probes or `max_requests` http steps,
-oldest last run first. Keys are read once, after selection and before the first request, only for
-the services about to run. Only `pass`/`fail` touch facts; `error` (transport error, unexpected
+needs a key that is not there, `skipped:vantage_blocked` when it needs the key and this vantage is
+in the service's `auth.blocked_vantages`, `deferred` past `max_probes` probes or `max_requests` http
+steps, oldest last run first. Keys are read once, after selection and before the first request, only
+for the services about to run. Only `pass`/`fail` touch facts; `error` (transport error, unexpected
 429 or rate-limited 403, refused request, an answer the service declares a refusal of our key or
 vantage) is not evidence. Every outcome moves the probe's budget
 (back-off). Confirmation counters go to the evidence ledger; `refresh_evidence` (daily timer)

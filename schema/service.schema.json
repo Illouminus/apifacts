@@ -213,6 +213,11 @@
         },
         {"dependentRequired": {"key_name": ["env"], "env": ["key_name"], "refusals": ["key_name"], "blocked_vantages": ["refusals"]}},
         {
+          "description": "blocked_vantages need a declared vantage_blocked refusal: the answer that blocked them.",
+          "if": {"type": "object", "required": ["blocked_vantages"]},
+          "then": {"required": ["refusals"], "properties": {"refusals": {"contains": {"type": "object", "required": ["reason"], "properties": {"reason": {"const": "vantage_blocked"}}}}}}
+        },
+        {
           "if": {"type": "object", "required": ["kind"], "properties": {"kind": {"const": "path_prefix"}}},
           "then": {"required": ["path_prefix"]},
           "else": {"not": {"required": ["path_prefix"]}}

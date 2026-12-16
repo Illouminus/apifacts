@@ -11,6 +11,8 @@ from probe_builders import service_doc
 from pydantic import ValidationError
 from test_runner import Clock, fact, outcomes, pending, tick
 
+from apifacts.probe.cli import _summary
+from apifacts.schema import validator_for
 from apifacts.schema.models import Service
 from apifacts.schema.yamlio import load_yaml, plain
 
@@ -166,3 +168,41 @@ def test_blocked_vantages_need_the_vantage_refusal():
 def test_gemini_keyed_probes_are_off_illouminus():
     service = Service.model_validate(plain(load_yaml(ROOT / "services/google-gemini.yaml")))
     assert service.auth.blocked_vantages == ("illouminus",)
+
+
+def test_blocked_vantages_are_unique():
+    auth = {**AUTH, "blocked_vantages": ["illouminus", "illouminus"]}
+    with pytest.raises(ValidationError, match="must be unique"):
+        Service.model_validate(service_doc(auth=auth))
+
+
+@pytest.mark.parametrize(("refusals", "valid"), [
+    (REFUSALS, True),
+    ([REFUSALS[1]], False),
+])
+def test_json_schema_ties_blocked_vantages_to_the_vantage_refusal(refusals, valid):
+    doc = service_doc(auth={**AUTH, "refusals": refusals, "blocked_vantages": ["illouminus"]})
+    errors = list(validator_for("service").iter_errors(doc))
+    assert (errors == []) is valid, [e.message for e in errors]
+
+
+def test_blocked_vantage_dry_run_and_summary(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    report = tick(repo, httpserver, dry_run=True)
+    assert outcomes(report) == {"items-list": "skipped:vantage_blocked"}
+    assert _summary(report).startswith(
+        "dry run: 0 would run, 0 skipped:no_key, 1 skipped:vantage_blocked, 0 not due")
+    report = tick(repo, httpserver)
+    assert "1 skipped:vantage_blocked, 0 not due" in _summary(report)
+
+
+def test_summary_omits_blocked_when_there_is_none(repo, httpserver):
+    repo.service(auth=AUTH)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    httpserver.expect_request("/v1/items").respond_with_json({"items": []})
+    assert "vantage_blocked" not in _summary(tick(repo, httpserver))
