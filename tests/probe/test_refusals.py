@@ -1,6 +1,6 @@
 """A declared refusal of our key or vantage is `error`, never evidence (spec 04, `auth.refusals`).
 
-Incident 2026-12-12..16: every keyed Gemini request answered 400 "User location is not supported
+Incident 2026-12-02..16: every keyed Gemini request answered 400 "User location is not supported
 for the API use."; the runner counted it as `fail` and six facts went stale (agent-facts#142).
 """
 
@@ -84,6 +84,20 @@ def test_refusal_text_on_a_keyless_step_is_the_api_answer(repo, httpserver):
                **{"assert": [{"step": 1, "status": 400}]})
     repo.fact()
     _geo(httpserver)
+    report = tick(repo, httpserver)
+    assert outcomes(report) == {"items-list": "pass"}
+    assert report.refused == []
+
+
+def test_rejected_key_text_on_an_invalid_key_step_is_the_api_answer(repo, httpserver):
+    # `auth: invalid` sends the runner's fake constant, not our key: an invalid-key answer there
+    # is exactly what the probe measures.
+    repo.service(auth=AUTH)
+    repo.key()
+    repo.probe(steps=[{"do": "http", "method": "GET", "path": "/v1/items", "auth": "invalid"}],
+               **{"assert": [{"step": 1, "status": 401}]})
+    repo.fact()
+    httpserver.expect_request("/v1/items").respond_with_json({"error": "Invalid key"}, status=401)
     report = tick(repo, httpserver)
     assert outcomes(report) == {"items-list": "pass"}
     assert report.refused == []

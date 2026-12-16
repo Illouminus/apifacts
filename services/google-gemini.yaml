@@ -33,7 +33,7 @@ auth:
   env: prod
   header_name: x-goog-api-key
   # Answers to our key that are about us, not the API (spec 04): a keyed probe meeting one is an
-  # error, never evidence. Since 2026-12-12 the illouminus vantage gets the location one on every
+  # error, never evidence. Since 2026-12-02 the illouminus vantage gets the location one on every
   # keyed request (agent-facts#142).
   refusals:
     - {status: 400, reason: key_rejected, message: "API key not valid. Please pass a valid API key."}

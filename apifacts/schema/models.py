@@ -438,7 +438,7 @@ class Refusal(_Closed):
     rejected (`key_rejected`) or the vantage's network location is (`vantage_blocked`). Matched
     on a step that sent the service's key, by status and the vendor's error message (compared
     normalized, `results.normalize`); such a run is `error`, never evidence (spec 04).
-    Incident 2026-12-12..16: Gemini answered every keyed request 400 "User location is not
+    Incident 2026-12-02..16: Gemini answered every keyed request 400 "User location is not
     supported for the API use." and six facts went stale (agent-facts#142)."""
 
     status: HttpStatus

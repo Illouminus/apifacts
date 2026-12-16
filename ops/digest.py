@@ -76,6 +76,9 @@ DOGFOOD = Path.home() / "routines" / "var" / "apifacts-dogfood.jsonl"
 DOGFOOD_RESULTS = ("verified", "official", "reported", "error")  # anything else: no fact
 RUN_OUTCOMES = ("pass", "fail", "error")
 _NO_KEY = re.compile(r"no key (\S+)")
+# A declared refusal of our key or vantage (services' auth.refusals, spec 04): an error that an
+# operator fixes, shown apart from network errors.
+_REFUSAL = re.compile(r"^refused:(key_rejected|vantage_blocked):")
 
 
 # ── window ─────────────────────────────────────────────────────────────────────────────────────
@@ -172,6 +175,7 @@ class ProbeMetrics:
     probes: int = 0
     vantages: dict[str, int] = field(default_factory=dict)
     missing_keys: tuple[str, ...] = ()
+    refusals: dict[str, int] = field(default_factory=dict)  # "<service> <reason>" → runs
     budget_violations: int = 0
     violation_keys: tuple[str, ...] = ()
     budget_bypassed: int = 0
@@ -194,6 +198,7 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
     vantages: Counter[str] = Counter()
     probes: set[str] = set()
     keys: set[str] = set()
+    refusals: Counter[str] = Counter()
     hits: defaultdict[tuple[str, str, str, str], list[tuple[datetime, bool]]] = defaultdict(list)
     bad = 0
     last: datetime | None = None
@@ -218,6 +223,8 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
                 continue
             if outcome not in RUN_OUTCOMES:
                 continue
+            if outcome == "error" and (match := _REFUSAL.match(str(record.get("detail") or ""))):
+                refusals[f"{record.get('service')} {match.group(1)}"] += 1
             probes.add(str(record.get("probe_id")))
             vantage = str(record.get("vantage"))
             vantages[vantage] += 1
@@ -249,6 +256,7 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
         probes=len(probes),
         vantages=dict(sorted(vantages.items())),
         missing_keys=tuple(sorted(keys)),
+        refusals=dict(sorted(refusals.items())),
         budget_violations=violations,
         violation_keys=tuple(sorted(violated)),
         budget_bypassed=bypassed,
@@ -577,8 +585,10 @@ def _probes_line(d: Digest) -> str:
     split = ", ".join(f"{p.outcomes.get(o, 0)} {o}" for o in RUN_OUTCOMES if p.outcomes.get(o))
     keys = ", ".join(p.missing_keys) or "—"
     bypassed = f" (+{p.budget_bypassed} вне бюджета по --all)" if p.budget_bypassed else ""
+    refused = (" · отказ ключу или vantage: "
+               + ", ".join(f"{k} ×{n}" for k, n in p.refusals.items())) if p.refusals else ""
     return (f"пробы: {p.runs} прогонов ({split or '—'}) · нарушений бюджета "
-            f"{p.budget_violations}{bypassed} · ключей нет: {keys}")
+            f"{p.budget_violations}{bypassed} · ключей нет: {keys}{refused}")
 
 
 def _adoption_line(d: Digest) -> str:
@@ -752,6 +762,8 @@ def render_report(d: Digest) -> str:
             f"- пар ближе бюджета от ручного `probe run --all` (бюджет не проверяет намеренно; "
             f"записи без поля selection считаются здесь же): {p.budget_bypassed}",
             f"- ключей нет (skipped:no_key): {', '.join(p.missing_keys) or '—'}",
+            "- отказ ключу или vantage (auth.refusals, ошибки, не доказательства): "
+            + (", ".join(f"{k} ×{n}" for k, n in p.refusals.items()) or "—"),
             "- vantage: " + (", ".join(f"{k} {v}" for k, v in p.vantages.items()) or "—"),
             f"- последний прогон: {p.last_run or '—'}",
         ]

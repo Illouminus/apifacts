@@ -140,6 +140,23 @@ def test_probe_metrics_count_only_runs_inside_the_window(registry, tmp_path):
     assert m.last_run == "2026-10-21T00:00:00Z"
 
 
+def test_declared_refusals_are_counted_apart_from_other_errors(registry, tmp_path, week):
+    geo = "refused:vantage_blocked: step 1: 400 User location is not supported for the API use."
+    path = write_results(tmp_path / "results.jsonl", [
+        run_record("2026-10-19T00:00:00Z", "error", detail=geo),
+        run_record("2026-10-20T00:00:00Z", "error", detail=geo),
+        run_record("2026-10-21T00:00:00Z", "error", detail="step 1: server error (503)"),
+        run_record("2026-10-22T00:00:00Z", "fail", detail="refused:key_rejected: not an error"),
+    ])
+    m = digest.probe_metrics(path, services_of(registry), WEEK43)
+    assert m.outcomes == {"error": 3, "fail": 1}
+    assert m.refusals == {"stripe vantage_blocked": 2}
+    line = digest._probes_line(replace(week, probes=m))
+    assert line.endswith("отказ ключу или vantage: stripe vantage_blocked ×2")
+    assert "stripe vantage_blocked ×2" in digest.render_report(replace(week, probes=m))
+    assert "отказ ключу" not in digest._probes_line(week)
+
+
 def test_budget_violation_is_two_runs_on_one_template_closer_than_the_budget(registry, tmp_path):
     # stripe probe_budget.per_template_seconds = 300
     path = write_results(tmp_path / "results.jsonl", [

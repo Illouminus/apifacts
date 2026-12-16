@@ -325,7 +325,7 @@ def _execute(
         record = http_step_record(i, request, response, whitelist, redactor)
         run.steps.append(record)
         if request.uses_key and (refusal := _refusal(service, record)) is not None:
-            # Our key or our vantage is refused: says nothing about the API (incident 2026-12-12).
+            # Our key or our vantage is refused: says nothing about the API (incident 2026-12-02).
             run.detail = f"refused:{refusal.reason}: step {i}: {response.status} {refusal.message}"
             run.refused = True
             return run

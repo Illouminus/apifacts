@@ -51,7 +51,7 @@ fact stays `reported` or `official`.
   rejected" (`key_rejected`) or "our vantage is blocked" (`vantage_blocked`) as status + vendor
   message; a step that sent the key and got one of them (status equal, message equal after
   `normalize`) stops the run with `refused:<reason>`. The body fingerprint cannot tell them apart:
-  it is the shape of the error envelope, shared by every Google 400. Incident 2026-12-12..16:
+  it is the shape of the error envelope, shared by every Google 400. Incident 2026-12-02..16:
   Gemini answered every keyed request 400 "User location is not supported for the API use.",
   counted as `fail`, and six facts went stale (agent-facts#142).
 - Side effects: probes may only create objects in `env: sandbox`; a probe with `env: prod` must be
