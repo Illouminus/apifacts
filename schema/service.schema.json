@@ -179,6 +179,22 @@
           "description": "oauth_refresh_token: path of the token endpoint on the auth URL's host (Salesforce: /services/oauth2/token).",
           "type": "string",
           "pattern": "^(?!.*/\\.{1,2}(/|$))(/[A-Za-z0-9_.~-]+){1,8}(?!\\n)$"
+        },
+        "refusals": {
+          "description": "Answers that refuse the runner itself, not the API's behaviour: our key rejected or the vantage's location blocked. Matched on steps that sent the key, by status and the normalized error message; such a run is error, never evidence.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["status", "message", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"type": "integer", "minimum": 100, "maximum": 599},
+              "message": {"type": "string", "minLength": 1, "maxLength": 512},
+              "reason": {"enum": ["key_rejected", "vantage_blocked"]}
+            }
+          }
         }
       },
       "allOf": [
@@ -187,7 +203,7 @@
           "if": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["google_service_account", "oauth_refresh_token"]}}},
           "then": {"required": ["key_name", "env"]}
         },
-        {"dependentRequired": {"key_name": ["env"], "env": ["key_name"]}},
+        {"dependentRequired": {"key_name": ["env"], "env": ["key_name"], "refusals": ["key_name"]}},
         {
           "if": {"type": "object", "required": ["kind"], "properties": {"kind": {"const": "path_prefix"}}},
           "then": {"required": ["path_prefix"]},

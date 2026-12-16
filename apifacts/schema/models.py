@@ -433,6 +433,19 @@ GoogleScope = _pattern(r"^https://www\.googleapis\.com/auth/[a-z0-9._-]{1,64}$")
 MINTING_KINDS = frozenset({"google_service_account", "oauth_refresh_token"})
 
 
+class Refusal(_Closed):
+    """An answer that refuses this runner rather than shows the API's behaviour: our key is
+    rejected (`key_rejected`) or the vantage's network location is (`vantage_blocked`). Matched
+    on a step that sent the service's key, by status and the vendor's error message (compared
+    normalized, `results.normalize`); such a run is `error`, never evidence (spec 04).
+    Incident 2026-12-12..16: Gemini answered every keyed request 400 "User location is not
+    supported for the API use." and six facts went stale (agent-facts#142)."""
+
+    status: HttpStatus
+    message: Annotated[str, StringConstraints(min_length=1, max_length=512)]
+    reason: Literal["key_rejected", "vantage_blocked"]
+
+
 class Auth(_Closed):
     """How the runner turns the key file into credentials. `path_prefix` puts the key into a path
     prefix the templates never contain (`/bot{key}` + `/getMe`); `google_service_account` reads a
@@ -458,9 +471,13 @@ class Auth(_Closed):
     # a subdomain of one); tenant domains live here, not in `hosts`. check() matches them too
     # (D-090), so a report from an org's own domain reaches the service.
     instance_hosts: Annotated[tuple[Hostname, ...], Field(min_length=1, max_length=5)] | None = None
+    # Answers that refuse the runner itself (`Refusal`); only a keyed service sends its key.
+    refusals: Annotated[tuple[Refusal, ...], Field(min_length=1, max_length=10)] | None = None
 
     @model_validator(mode="after")
     def _kind_fields(self) -> "Auth":
+        if self.refusals is not None and self.key_name is None:
+            raise ValueError("refusals need key_name: they match steps that sent the key")
         if (self.key_name is None) != (self.env is None):
             raise ValueError("key_name and env go together")
         if self.kind in MINTING_KINDS and self.key_name is None:
