@@ -5,7 +5,8 @@ template it hits is running (invariant 6; `run_all` skips this check only), `ski
 needs a key that is not there, `deferred` past `max_probes` probes or `max_requests` http steps,
 oldest last run first. Keys are read once, after selection and before the first request, only for
 the services about to run. Only `pass`/`fail` touch facts; `error` (transport error, unexpected
-429 or rate-limited 403, refused request) is not evidence. Every outcome moves the probe's budget
+429 or rate-limited 403, refused request, an answer the service declares a refusal of our key or
+vantage) is not evidence. Every outcome moves the probe's budget
 (back-off). Confirmation counters go to the evidence ledger; `refresh_evidence` (daily timer)
 writes them into the fact files (spec 04, incident 2026-10-20..24).
 """
@@ -65,11 +66,19 @@ from apifacts.probe.results import (
     ResultsLog,
     header_whitelist,
     http_step_record,
+    normalize,
     refused_step_record,
     sleep_step_record,
 )
 from apifacts.probe.templating import NOT_JSON, RunContext, rfc3339
-from apifacts.schema.models import MINTING_KINDS, AssertStatus, HttpStep, Service, SleepStep
+from apifacts.schema.models import (
+    MINTING_KINDS,
+    AssertStatus,
+    HttpStep,
+    Refusal,
+    Service,
+    SleepStep,
+)
 from apifacts.schema.registry import family_key_reaches, key_bound_to_service, service_urls
 from apifacts.schema.validate import Problem
 
@@ -313,7 +322,13 @@ def _execute(
         response = send(client, base_url, request, credentials)
         responses[i] = response
         ctx.responses[i] = response.json
-        run.steps.append(http_step_record(i, request, response, whitelist, redactor))
+        record = http_step_record(i, request, response, whitelist, redactor)
+        run.steps.append(record)
+        if request.uses_key and (refusal := _refusal(service, record)) is not None:
+            # Our key or our vantage is refused: says nothing about the API (incident 2026-12-02).
+            run.detail = f"refused:{refusal.reason}: step {i}: {response.status} {refusal.message}"
+            run.refused = True
+            return run
         if response.error is not None:
             run.detail = f"step {i}: {response.error}"
             return run
@@ -334,6 +349,17 @@ def _execute(
     if failed:
         run.detail = f"assert step {failed[0].step} {failed[0].kind}: {failed[0].detail}"
     return run
+
+
+def _refusal(service: Service, record: Mapping[str, Any]) -> Refusal | None:
+    """The service's declared refusal this step's answer matches (status and normalized error
+    message), or None."""
+    refusals = service.auth.refusals if service.auth is not None else None
+    for refusal in refusals or ():
+        if (record["status"] == refusal.status
+                and record["normalized"] == normalize(refusal.message)):
+            return refusal
+    return None
 
 
 def _record(c: _Candidate, options: TickOptions, now: datetime, run: _Run) -> dict[str, Any]:

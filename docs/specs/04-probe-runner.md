@@ -46,6 +46,14 @@ fact stays `reported` or `official`.
   counters written every 15 min became 62 bot PRs, 137 CI runs and 62 deploys in three days.
 - Unexpected 429, or a 403 with `X-RateLimit-Remaining: 0` (GitHub's spent limit, shared with other
   clients of the IP) on a step that does not assert 403, is `error`, never evidence.
+- A refusal of the runner itself is `error`, never evidence, and the probe is reported `refused`
+  (the tick exits 1): a service lists in `auth.refusals` the answers that mean "our key is
+  rejected" (`key_rejected`) or "our vantage is blocked" (`vantage_blocked`) as status + vendor
+  message; a step that sent the key and got one of them (status equal, message equal after
+  `normalize`) stops the run with `refused:<reason>`. The body fingerprint cannot tell them apart:
+  it is the shape of the error envelope, shared by every Google 400. Incident 2026-12-02..16:
+  Gemini answered every keyed request 400 "User location is not supported for the API use.",
+  counted as `fail`, and six facts went stale (agent-facts#142).
 - Side effects: probes may only create objects in `env: sandbox`; a probe with `env: prod` must be
   read-only: `GET`/`HEAD`, or a `POST` whose body is one JSON-RPC call to a method listed in the
   service's `surfaces.http.jsonrpc.read_methods` (added by W7 for Solana, PR #9) — enforced by the validator.
