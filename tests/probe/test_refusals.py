@@ -113,3 +113,56 @@ def test_gemini_declares_the_location_refusal():
     reasons = {(r.status, r.message): r.reason for r in service.auth.refusals}
     assert reasons[(400, GEO)] == "vantage_blocked"
     assert reasons[(400, "API key not valid. Please pass a valid API key.")] == "key_rejected"
+
+
+BLOCKED = {**AUTH, "blocked_vantages": ["illouminus"]}
+
+
+def test_blocked_vantage_skips_keyed_probes_without_a_request(repo, httpserver):
+    # Since 2026-12-16 the Gemini probes are not sent from illouminus: every tick there was
+    # `refused` and the probe unit stood failed every 15 minutes.
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    path = repo.fact()
+    before = path.read_bytes()
+    report = tick(repo, httpserver)
+    assert outcomes(report) == {"items-list": "skipped:vantage_blocked"}
+    assert report.refused == [] and report.ok
+    assert httpserver.log == []
+    assert path.read_bytes() == before
+    line = repo.results()[-1]
+    assert line["outcome"] == "skipped:vantage_blocked" and line["vantage"] == "illouminus"
+    assert "auth.blocked_vantages" in line["detail"]
+
+
+def test_blocked_vantage_still_runs_keyless_probes_and_other_vantages(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe(steps=[{"do": "http", "method": "GET", "path": "/v1/items", "auth": "none"}],
+               **{"assert": [{"step": 1, "status": 400}]})
+    repo.fact()
+    _geo(httpserver)
+    assert outcomes(tick(repo, httpserver)) == {"items-list": "pass"}
+
+
+def test_other_vantage_sends_the_keyed_probe(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    httpserver.expect_request("/v1/items").respond_with_json({"items": []})
+    report = tick(repo, httpserver, vantage="freebox")
+    assert "skipped:vantage_blocked" not in outcomes(report).values()
+    assert len(httpserver.log) == 1
+
+
+def test_blocked_vantages_need_the_vantage_refusal():
+    auth = {**AUTH, "refusals": [REFUSALS[1]], "blocked_vantages": ["illouminus"]}
+    with pytest.raises(ValidationError, match="blocked_vantages need a vantage_blocked refusal"):
+        Service.model_validate(service_doc(auth=auth))
+
+
+def test_gemini_keyed_probes_are_off_illouminus():
+    service = Service.model_validate(plain(load_yaml(ROOT / "services/google-gemini.yaml")))
+    assert service.auth.blocked_vantages == ("illouminus",)

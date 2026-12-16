@@ -473,11 +473,21 @@ class Auth(_Closed):
     instance_hosts: Annotated[tuple[Hostname, ...], Field(min_length=1, max_length=5)] | None = None
     # Answers that refuse the runner itself (`Refusal`); only a keyed service sends its key.
     refusals: Annotated[tuple[Refusal, ...], Field(min_length=1, max_length=10)] | None = None
+    # Vantages whose network location the vendor refuses for keyed requests: there the runner
+    # does not send the key at all and records `skipped:vantage_blocked` (spec 04). Keyless
+    # probes of the service still run there. A declared `vantage_blocked` refusal is the proof.
+    blocked_vantages: Annotated[tuple[Slug, ...], Field(min_length=1, max_length=10)] | None = None
 
     @model_validator(mode="after")
     def _kind_fields(self) -> "Auth":
         if self.refusals is not None and self.key_name is None:
             raise ValueError("refusals need key_name: they match steps that sent the key")
+        if self.blocked_vantages is not None:
+            if not any(r.reason == "vantage_blocked" for r in self.refusals or ()):
+                raise ValueError("blocked_vantages need a vantage_blocked refusal: the answer "
+                                 "that blocked them")
+            if len(set(self.blocked_vantages)) != len(self.blocked_vantages):
+                raise ValueError("blocked_vantages must be unique")
         if (self.key_name is None) != (self.env is None):
             raise ValueError("key_name and env go together")
         if self.kind in MINTING_KINDS and self.key_name is None:

@@ -157,6 +157,23 @@ def test_declared_refusals_are_counted_apart_from_other_errors(registry, tmp_pat
     assert "отказ ключу" not in digest._probes_line(week)
 
 
+def test_blocked_vantage_skips_are_named_and_not_counted_as_runs(registry, tmp_path, week):
+    detail = "vantage illouminus is blocked for keyed requests (auth.blocked_vantages)"
+    path = write_results(tmp_path / "results.jsonl", [
+        run_record("2026-10-19T00:00:00Z", "skipped:vantage_blocked", detail=detail),
+        run_record("2026-10-20T00:00:00Z", "skipped:vantage_blocked", detail=detail),
+        run_record("2026-10-21T00:00:00Z", "pass"),
+    ])
+    m = digest.probe_metrics(path, services_of(registry), WEEK43)
+    assert m.runs == 1 and m.vantages == {"illouminus": 1}
+    assert m.blocked == ("stripe @illouminus",)
+    line = digest._probes_line(replace(week, probes=m))
+    assert line.endswith("vantage закрыт для ключа: stripe @illouminus")
+    report = digest.render_report(replace(week, probes=m))
+    assert "закрыт для ключа (auth.blocked_vantages" in report
+    assert "закрыт для ключа" not in digest._probes_line(week)
+
+
 def test_budget_violation_is_two_runs_on_one_template_closer_than_the_budget(registry, tmp_path):
     # stripe probe_budget.per_template_seconds = 300
     path = write_results(tmp_path / "results.jsonl", [

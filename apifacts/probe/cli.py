@@ -37,7 +37,10 @@ Vantage = Annotated[str, typer.Option(help="Name of this runner's network vantag
 
 def _summary(report: TickReport) -> str:
     n = report.counts
-    rest = f"{n['skipped_no_key']} skipped:no_key, {n['not_due']} not due, {n['deferred']} deferred"
+    blocked = n["skipped_vantage_blocked"]
+    rest = (f"{n['skipped_no_key']} skipped:no_key, "
+            + (f"{blocked} skipped:vantage_blocked, " if blocked else "")
+            + f"{n['not_due']} not due, {n['deferred']} deferred")
     if report.results_path is None:
         refused = f", {n['refused']} refused" if n["refused"] else ""
         return f"dry run: {n['would_run']} would run, {rest}{refused}"

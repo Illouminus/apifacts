@@ -176,6 +176,7 @@ class ProbeMetrics:
     vantages: dict[str, int] = field(default_factory=dict)
     missing_keys: tuple[str, ...] = ()
     refusals: dict[str, int] = field(default_factory=dict)  # "<service> <reason>" → runs
+    blocked: tuple[str, ...] = ()  # "<service> @<vantage>" skipped: auth.blocked_vantages
     budget_violations: int = 0
     violation_keys: tuple[str, ...] = ()
     budget_bypassed: int = 0
@@ -199,6 +200,7 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
     probes: set[str] = set()
     keys: set[str] = set()
     refusals: Counter[str] = Counter()
+    blocked: set[str] = set()
     hits: defaultdict[tuple[str, str, str, str], list[tuple[datetime, bool]]] = defaultdict(list)
     bad = 0
     last: datetime | None = None
@@ -220,6 +222,9 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
             if outcome == "skipped:no_key":
                 if match := _NO_KEY.search(str(record.get("detail") or "")):
                     keys.add(match.group(1))
+                continue
+            if outcome == "skipped:vantage_blocked":
+                blocked.add(f"{record.get('service')} @{record.get('vantage')}")
                 continue
             if outcome not in RUN_OUTCOMES:
                 continue
@@ -257,6 +262,7 @@ def probe_metrics(path: Path, services: Iterable[Service], window: Window) -> Pr
         vantages=dict(sorted(vantages.items())),
         missing_keys=tuple(sorted(keys)),
         refusals=dict(sorted(refusals.items())),
+        blocked=tuple(sorted(blocked)),
         budget_violations=violations,
         violation_keys=tuple(sorted(violated)),
         budget_bypassed=bypassed,
@@ -587,8 +593,9 @@ def _probes_line(d: Digest) -> str:
     bypassed = f" (+{p.budget_bypassed} вне бюджета по --all)" if p.budget_bypassed else ""
     refused = (" · отказ ключу или vantage: "
                + ", ".join(f"{k} ×{n}" for k, n in p.refusals.items())) if p.refusals else ""
+    blocked = (" · vantage закрыт для ключа: " + ", ".join(p.blocked)) if p.blocked else ""
     return (f"пробы: {p.runs} прогонов ({split or '—'}) · нарушений бюджета "
-            f"{p.budget_violations}{bypassed} · ключей нет: {keys}{refused}")
+            f"{p.budget_violations}{bypassed} · ключей нет: {keys}{refused}{blocked}")
 
 
 def _adoption_line(d: Digest) -> str:
@@ -764,6 +771,8 @@ def render_report(d: Digest) -> str:
             f"- ключей нет (skipped:no_key): {', '.join(p.missing_keys) or '—'}",
             "- отказ ключу или vantage (auth.refusals, ошибки, не доказательства): "
             + (", ".join(f"{k} ×{n}" for k, n in p.refusals.items()) or "—"),
+            "- vantage закрыт для ключа (auth.blocked_vantages, keyed-пробы не шлются): "
+            + (", ".join(p.blocked) or "—"),
             "- vantage: " + (", ".join(f"{k} {v}" for k, v in p.vantages.items()) or "—"),
             f"- последний прогон: {p.last_run or '—'}",
         ]

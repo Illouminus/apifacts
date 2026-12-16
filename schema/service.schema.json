@@ -195,6 +195,14 @@
               "reason": {"enum": ["key_rejected", "vantage_blocked"]}
             }
           }
+        },
+        "blocked_vantages": {
+          "description": "Vantages whose location the vendor refuses for keyed requests (a declared vantage_blocked refusal): there keyed probes send nothing and are recorded skipped:vantage_blocked; keyless probes still run.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}(?!\\n)$"}
         }
       },
       "allOf": [
@@ -203,7 +211,7 @@
           "if": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["google_service_account", "oauth_refresh_token"]}}},
           "then": {"required": ["key_name", "env"]}
         },
-        {"dependentRequired": {"key_name": ["env"], "env": ["key_name"], "refusals": ["key_name"]}},
+        {"dependentRequired": {"key_name": ["env"], "env": ["key_name"], "refusals": ["key_name"], "blocked_vantages": ["refusals"]}},
         {
           "if": {"type": "object", "required": ["kind"], "properties": {"kind": {"const": "path_prefix"}}},
           "then": {"required": ["path_prefix"]},

@@ -38,6 +38,9 @@ auth:
   refusals:
     - {status: 400, reason: key_rejected, message: "API key not valid. Please pass a valid API key."}
     - {status: 400, reason: vantage_blocked, message: "User location is not supported for the API use."}
+  # From 2026-12-16 keyed probes are not sent from illouminus (spec 04): every one met the
+  # location refusal above and turned the tick red. Remove a vantage once it is served again.
+  blocked_vantages: [illouminus]
 tos:
   automated_access: allowed
   publish_measurements: allowed
