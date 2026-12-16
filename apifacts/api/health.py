@@ -1,7 +1,8 @@
 """`probes_last_run` for `/healthz` (spec 03): when the probe runner last made a run.
 
 Read from the runner's `results.jsonl` on every call, newest line first, so a probe tick shows up
-without a restart. Only `pass`/`fail`/`error` are runs; `skipped:no_key` sends no request.
+without a restart. Only `pass`/`fail`/`error` are runs; `skipped:no_key` and
+`skipped:vantage_blocked` send no request.
 The file is append-only, so the last run line is the latest run; the scan stops after `MAX_SCAN`
 bytes from the end (a tail of skips that long reads as "no run seen"). `/healthz` is public and
 not rate limited, so the answer is cached per file state (size, mtime): a scan only after a write.

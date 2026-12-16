@@ -2,9 +2,10 @@
 
 Selection is pure (no network): a probe is `not-due` while its own budget or the budget of a
 template it hits is running (invariant 6; `run_all` skips this check only), `skipped:no_key` when it
-needs a key that is not there, `deferred` past `max_probes` probes or `max_requests` http steps,
-oldest last run first. Keys are read once, after selection and before the first request, only for
-the services about to run. Only `pass`/`fail` touch facts; `error` (transport error, unexpected
+needs a key that is not there, `skipped:vantage_blocked` when it needs the key and this vantage is
+in the service's `auth.blocked_vantages`, `deferred` past `max_probes` probes or `max_requests` http
+steps, oldest last run first. Keys are read once, after selection and before the first request, only
+for the services about to run. Only `pass`/`fail` touch facts; `error` (transport error, unexpected
 429 or rate-limited 403, refused request, an answer the service declares a refusal of our key or
 vantage) is not evidence. Every outcome moves the probe's budget
 (back-off). Confirmation counters go to the evidence ledger; `refresh_evidence` (daily timer)
@@ -125,7 +126,8 @@ class TickOptions:
 @dataclass(frozen=True)
 class ProbeLine:
     probe_id: str
-    # pass, fail, error, skipped:no_key; dry run also would-run, not-due, deferred, refused
+    # pass, fail, error, skipped:no_key, skipped:vantage_blocked;
+    # dry run also would-run, not-due, deferred, refused
     outcome: str
     detail: str = ""
 
@@ -234,6 +236,11 @@ def _select(
                        f"service {c.service.key}, nor a family key on the family's hosts, "
                        "scopes and paths")
             plan.append((c, "refused", message))
+            continue
+        if c.keyed and options.vantage in (c.service.auth.blocked_vantages or ()):
+            plan.append((c, "skipped:vantage_blocked",
+                         f"vantage {options.vantage} is blocked for keyed requests "
+                         f"(services/{c.service.key}.yaml auth.blocked_vantages)"))
             continue
         if c.keyed and not has_key(c.service.auth.key_name, keys_dir):
             plan.append((c, "skipped:no_key", f"no key {c.service.auth.key_name}"))
@@ -429,8 +436,8 @@ class _Tick:
             for c, decision, detail in plan:
                 if decision in ("not-due", "deferred"):  # counted, not printed: timer noise
                     self.report.counts[_count_key(decision)] += 1
-                elif decision == "skipped:no_key":
-                    self._skip(c, detail, log)
+                elif decision in ("skipped:no_key", "skipped:vantage_blocked"):
+                    self._skip(c, detail, log, decision)
                 elif decision == "refused":
                     self._refuse(c, detail, log)
                 elif decision == "run":
@@ -442,12 +449,15 @@ class _Tick:
                     else:
                         self._probe(c, keys.get(c.service.key), client, log, redactor)
 
-    def _skip(self, c: _Candidate, detail: str, log: ResultsLog) -> None:
+    def _skip(
+        self, c: _Candidate, detail: str, log: ResultsLog, outcome: str = "skipped:no_key"
+    ) -> None:
+        """No request sent: no key, or the vantage is blocked for the service's keyed requests."""
         now = self.clock()
-        redacted = log.append(_record(c, self.options, now, _Run("skipped:no_key", detail)))
+        redacted = log.append(_record(c, self.options, now, _Run(outcome, detail)))
         # The probe's own budget moves (one line per budget window); no template was used.
-        self.state.record(c.id, [], self.options.vantage, now.timestamp(), "skipped:no_key")
-        self.line(c, "skipped:no_key", redacted["detail"])
+        self.state.record(c.id, [], self.options.vantage, now.timestamp(), outcome)
+        self.line(c, outcome, redacted["detail"])
 
     def _refuse(self, c: _Candidate, detail: str, log: ResultsLog) -> None:
         """A probe refused before any request (its key is not bound to its service)."""

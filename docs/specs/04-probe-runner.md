@@ -54,6 +54,14 @@ fact stays `reported` or `official`.
   it is the shape of the error envelope, shared by every Google 400. Incident 2026-12-02..16:
   Gemini answered every keyed request 400 "User location is not supported for the API use.",
   counted as `fail`, and six facts went stale (agent-facts#142).
+- A vantage a service lists in `auth.blocked_vantages` (only next to a declared `vantage_blocked`
+  refusal) sends none of that service's keyed probes: each is recorded `skipped:vantage_blocked`
+  without a request, like `skipped:no_key`, and the tick stays green; keyless probes of the
+  service still run there, other vantages send the key as usual. Like `skipped:no_key`, the skip
+  moves the probe's budget and consumes a quorum request for that probe and vantage (spec 05),
+  which this vantage could never serve; the `reported` draft waits for a vantage that can send
+  the key. The weekly digest names the blocked pairs. Since 2026-12-16 Gemini is blocked on `illouminus`: the refused keyed probes had
+  turned the probe unit red on every tick.
 - Side effects: probes may only create objects in `env: sandbox`; a probe with `env: prod` must be
   read-only: `GET`/`HEAD`, or a `POST` whose body is one JSON-RPC call to a method listed in the
   service's `surfaces.http.jsonrpc.read_methods` (added by W7 for Solana, PR #9) — enforced by the validator.

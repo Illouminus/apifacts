@@ -11,6 +11,8 @@ from probe_builders import service_doc
 from pydantic import ValidationError
 from test_runner import Clock, fact, outcomes, pending, tick
 
+from apifacts.probe.cli import _summary
+from apifacts.schema import validator_for
 from apifacts.schema.models import Service
 from apifacts.schema.yamlio import load_yaml, plain
 
@@ -113,3 +115,94 @@ def test_gemini_declares_the_location_refusal():
     reasons = {(r.status, r.message): r.reason for r in service.auth.refusals}
     assert reasons[(400, GEO)] == "vantage_blocked"
     assert reasons[(400, "API key not valid. Please pass a valid API key.")] == "key_rejected"
+
+
+BLOCKED = {**AUTH, "blocked_vantages": ["illouminus"]}
+
+
+def test_blocked_vantage_skips_keyed_probes_without_a_request(repo, httpserver):
+    # Since 2026-12-16 the Gemini probes are not sent from illouminus: every tick there was
+    # `refused` and the probe unit stood failed every 15 minutes.
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    path = repo.fact()
+    before = path.read_bytes()
+    report = tick(repo, httpserver)
+    assert outcomes(report) == {"items-list": "skipped:vantage_blocked"}
+    assert report.refused == [] and report.ok
+    assert httpserver.log == []
+    assert path.read_bytes() == before
+    line = repo.results()[-1]
+    assert line["outcome"] == "skipped:vantage_blocked" and line["vantage"] == "illouminus"
+    assert "auth.blocked_vantages" in line["detail"]
+
+
+def test_blocked_vantage_still_runs_keyless_probes_and_other_vantages(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe(steps=[{"do": "http", "method": "GET", "path": "/v1/items", "auth": "none"}],
+               **{"assert": [{"step": 1, "status": 400}]})
+    repo.fact()
+    _geo(httpserver)
+    assert outcomes(tick(repo, httpserver)) == {"items-list": "pass"}
+
+
+def test_other_vantage_sends_the_keyed_probe(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    httpserver.expect_request("/v1/items").respond_with_json({"items": []})
+    report = tick(repo, httpserver, vantage="freebox")
+    assert "skipped:vantage_blocked" not in outcomes(report).values()
+    assert len(httpserver.log) == 1
+
+
+def test_blocked_vantages_need_the_vantage_refusal():
+    auth = {**AUTH, "refusals": [REFUSALS[1]], "blocked_vantages": ["illouminus"]}
+    with pytest.raises(ValidationError, match="blocked_vantages need a vantage_blocked refusal"):
+        Service.model_validate(service_doc(auth=auth))
+
+
+def test_gemini_keyed_probes_are_off_illouminus():
+    service = Service.model_validate(plain(load_yaml(ROOT / "services/google-gemini.yaml")))
+    assert service.auth.blocked_vantages == ("illouminus",)
+
+
+def test_blocked_vantages_are_unique():
+    auth = {**AUTH, "blocked_vantages": ["illouminus", "illouminus"]}
+    with pytest.raises(ValidationError, match="must be unique"):
+        Service.model_validate(service_doc(auth=auth))
+
+
+@pytest.mark.parametrize(("refusals", "valid"), [
+    (REFUSALS, True),
+    ([REFUSALS[1]], False),
+])
+def test_json_schema_ties_blocked_vantages_to_the_vantage_refusal(refusals, valid):
+    doc = service_doc(auth={**AUTH, "refusals": refusals, "blocked_vantages": ["illouminus"]})
+    errors = list(validator_for("service").iter_errors(doc))
+    assert (errors == []) is valid, [e.message for e in errors]
+
+
+def test_blocked_vantage_dry_run_and_summary(repo, httpserver):
+    repo.service(auth=BLOCKED)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    report = tick(repo, httpserver, dry_run=True)
+    assert outcomes(report) == {"items-list": "skipped:vantage_blocked"}
+    assert _summary(report).startswith(
+        "dry run: 0 would run, 0 skipped:no_key, 1 skipped:vantage_blocked, 0 not due")
+    report = tick(repo, httpserver)
+    assert "1 skipped:vantage_blocked, 0 not due" in _summary(report)
+
+
+def test_summary_omits_blocked_when_there_is_none(repo, httpserver):
+    repo.service(auth=AUTH)
+    repo.key()
+    repo.probe()
+    repo.fact()
+    httpserver.expect_request("/v1/items").respond_with_json({"items": []})
+    assert "vantage_blocked" not in _summary(tick(repo, httpserver))
