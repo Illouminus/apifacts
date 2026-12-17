@@ -111,6 +111,9 @@ def run(
         if run_all:
             typer.echo("error: --refresh-evidence runs no probe; run --all separately", err=True)
             raise typer.Exit(EXIT_USAGE)
+        if services:
+            typer.echo("error: --refresh-evidence runs no probe; --service limits a tick", err=True)
+            raise typer.Exit(EXIT_USAGE)
         _refresh(root, state_dir or root / "var", dry_run)
     try:
         options = TickOptions(run_all=run_all, max_probes=max_probes, max_requests=max_requests,

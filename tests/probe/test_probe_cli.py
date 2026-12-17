@@ -79,6 +79,13 @@ def test_unknown_service_is_a_usage_error(tmp_path):
     assert "no such service: nope" in result.stderr
 
 
+def test_service_with_refresh_is_a_usage_error(tmp_path):
+    result = invoke("run", "--refresh-evidence", "--service", "example", "--root", str(FIXTURE),
+                    "--state-dir", str(tmp_path))
+    assert result.exit_code == 2, result.output
+    assert "--service limits a tick" in result.stderr
+
+
 @pytest.mark.parametrize("args", [
     ["run", "--vantage", "Bad Name"],
     ["run", "--max", "-1"],
