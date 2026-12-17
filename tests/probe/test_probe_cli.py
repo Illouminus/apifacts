@@ -58,6 +58,34 @@ def test_list_shows_every_probe(tmp_path):
     assert not any(tmp_path.iterdir())
 
 
+def test_service_option_limits_the_tick(tmp_path):
+    # A second vantage runs only what the first cannot reach (freebox: the Gemini probes that
+    # illouminus may not send, 2026-12-17).
+    result = invoke("run", "--all", "--dry-run", "--service", "examplepay", "--root", str(FIXTURE),
+                    "--state-dir", str(tmp_path))
+    assert result.exit_code == 0, result.output
+    assert result.stdout.splitlines() == [
+        "skipped:no_key af:examplepay:probe:charge-roundtrip — no key examplepay-fixture",
+    ]
+    both = invoke("run", "--all", "--dry-run", "--service", "example", "--service", "examplepay",
+                  "--root", str(FIXTURE), "--state-dir", str(tmp_path))
+    assert len(both.stdout.splitlines()) == 3, both.output
+
+
+def test_unknown_service_is_a_usage_error(tmp_path):
+    result = invoke("run", "--dry-run", "--service", "nope", "--root", str(FIXTURE),
+                    "--state-dir", str(tmp_path))
+    assert result.exit_code == 2, result.output
+    assert "no such service: nope" in result.stderr
+
+
+def test_service_with_refresh_is_a_usage_error(tmp_path):
+    result = invoke("run", "--refresh-evidence", "--service", "example", "--root", str(FIXTURE),
+                    "--state-dir", str(tmp_path))
+    assert result.exit_code == 2, result.output
+    assert "--service limits a tick" in result.stderr
+
+
 @pytest.mark.parametrize("args", [
     ["run", "--vantage", "Bad Name"],
     ["run", "--max", "-1"],

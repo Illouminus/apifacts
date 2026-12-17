@@ -93,20 +93,31 @@ def run(
             "(daily timer).",
         ),
     ] = False,
+    services: Annotated[
+        list[str] | None,
+        typer.Option("--service", help="Only this service's probes (repeatable; default: all)."),
+    ] = None,
     root: Root = Path("."),
     state_dir: StateDir = None,
 ) -> None:
     """Run one tick: due probes (or --all), at most --max, results to results.jsonl. A tick
     writes a fact file only on a status change or a new vantage; --refresh-evidence writes the
     counters (spec 04)."""
+    unknown = sorted(s for s in services or () if not (root / "services" / f"{s}.yaml").is_file())
+    if unknown:
+        typer.echo(f"error: no such service: {', '.join(unknown)} (services/<name>.yaml)", err=True)
+        raise typer.Exit(EXIT_USAGE)
     if refresh:
         if run_all:
             typer.echo("error: --refresh-evidence runs no probe; run --all separately", err=True)
             raise typer.Exit(EXIT_USAGE)
+        if services:
+            typer.echo("error: --refresh-evidence runs no probe; --service limits a tick", err=True)
+            raise typer.Exit(EXIT_USAGE)
         _refresh(root, state_dir or root / "var", dry_run)
     try:
         options = TickOptions(run_all=run_all, max_probes=max_probes, max_requests=max_requests,
-                              vantage=vantage, dry_run=dry_run)
+                              vantage=vantage, dry_run=dry_run, services=tuple(services or ()))
     except ValueError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(EXIT_USAGE) from None

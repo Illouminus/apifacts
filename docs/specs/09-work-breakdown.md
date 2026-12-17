@@ -78,8 +78,8 @@ sentence).
 ## W2 · Probe runner
 
 **Files:** `apifacts/probe/{loader,templating,http,assertions,budget,keys,redact,runner,results}.py`,
-CLI `apifacts probe run [--due|--all] [--max N] [--vantage NAME] [--dry-run]`, `apifacts probe
-list`; tests with `pytest-httpserver` for every step and assertion kind, budget/kill-switch tests,
+CLI `apifacts probe run [--due|--all] [--max N] [--vantage NAME] [--service SLUG ...]
+[--dry-run]`, `apifacts probe list`; tests with `pytest-httpserver` for every step and assertion kind, budget/kill-switch tests,
 redaction test (fake key never appears in `results.jsonl`), "different env never refutes" test.
 **Done when:** criteria in `04`.
 
