@@ -114,6 +114,9 @@ class TickOptions:
     vantage: str = DEFAULT_VANTAGE
     dry_run: bool = False
     timeout_s: float = TIMEOUT_S
+    # Only these services' probes (empty = all). A second vantage runs only what the first
+    # cannot reach: the freebox tick carries the Gemini probes blocked on illouminus (spec 04).
+    services: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         check_vantage(self.vantage)
@@ -206,7 +209,8 @@ def _select(
     keys_dir: Path,
 ) -> list[tuple[_Candidate, str, str]]:
     """(candidate, decision, detail) for every probe, in run order."""
-    candidates = [_candidate(item, repo.services[item.probe.service]) for item in repo.probes]
+    candidates = [_candidate(item, repo.services[item.probe.service]) for item in repo.probes
+                  if not options.services or item.probe.service in options.services]
 
     def age(c: _Candidate) -> tuple[bool, float, str]:
         """Requested by the quorum first (spec 05), then oldest last run, then id."""

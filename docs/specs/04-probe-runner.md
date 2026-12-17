@@ -87,6 +87,9 @@ fact stays `reported` or `official`.
 
 Wave 1: `illouminus` only. Wave 3: `prod-vps` and `freebox` (residential, via the existing WireGuard
 netns), each runner tagging its vantage; a fact's `evidence.vantages` lists where it reproduced.
+`apifacts probe run --service <slug>` (repeatable) limits a tick to those services' probes: a second
+vantage runs only what the first cannot reach (freebox: the keyed Gemini probes that
+`auth.blocked_vantages` keeps off illouminus). An unknown slug is a usage error (exit 2).
 
 ## Kill switch and budgets
 
