@@ -5,6 +5,7 @@
 [![CI](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/apifacts)](https://pypi.org/project/apifacts/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![apifacts MCP server](https://glama.ai/mcp/servers/Illouminus/apifacts/badges/score.svg)](https://glama.ai/mcp/servers/Illouminus/apifacts)
 
 **A verified changelog of reality for AI agents.** An open registry of typed, dated facts about what
 third-party machine interfaces (HTTP APIs, SDK packages, CLIs) actually do today, as opposed to what
@@ -80,6 +81,9 @@ Claude Desktop, Cursor and other clients (`mcpServers` in their JSON config):
 ```
 
 `apifacts mcp --offline` answers from the snapshot packaged in the wheel and sends nothing.
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/Illouminus/apifacts), with its quality score, and in the
+official MCP registry as `io.github.Illouminus/apifacts`.
 
 <!-- mcp-name: io.github.Illouminus/apifacts -->
 
