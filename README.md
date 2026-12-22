@@ -4,7 +4,6 @@
 
 [![CI](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/apifacts)](https://pypi.org/project/apifacts/)
-[![Python](https://img.shields.io/pypi/pyversions/apifacts)](https://pypi.org/project/apifacts/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **A verified changelog of reality for AI agents.** An open registry of typed, dated facts about what
