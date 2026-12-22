@@ -52,6 +52,7 @@ CSS = (
     "background:#fff}main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 3rem}"
     "nav{font-size:.9rem;margin-bottom:1rem}nav a{margin-right:1rem}a{color:#0b57d0}"
     "h1{font-size:1.5rem;line-height:1.3;overflow-wrap:anywhere}h2{font-size:1.15rem;margin-top:2rem}"
+    "img{max-width:100%;height:auto}"
     "code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f3f3;padding:0 .2em;"
     "overflow-wrap:anywhere}pre{background:#f3f3f3;padding:.75rem;overflow-x:auto}"
     "pre code{padding:0;background:none}blockquote{margin:1rem 0;padding:0 1rem;"
