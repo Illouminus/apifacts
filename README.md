@@ -1,5 +1,11 @@
 # apifacts
 
+![apifacts: what APIs actually do, checked by probes](https://raw.githubusercontent.com/Illouminus/apifacts/main/docs/assets/hero.png)
+
+[![CI](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Illouminus/apifacts/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/apifacts)](https://pypi.org/project/apifacts/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **A verified changelog of reality for AI agents.** An open registry of typed, dated facts about what
 third-party machine interfaces (HTTP APIs, SDK packages, CLIs) actually do today, as opposed to what
 their docs say.
@@ -10,6 +16,27 @@ Interfaces change, docs lag, and nobody tells the agent. Every session pays toke
 same traps: a `200` with an empty array instead of a `429`, a rate limit reported as `status: 0` in the
 body, an SDK release that silently dropped a field. Documentation tools answer "give me the right docs";
 apifacts answers "the docs are wrong about this endpoint right now, here is the verified difference".
+
+## What an answer looks like
+
+An agent asks GitHub for 500 followers per page. The API answers `200` with 100 items and no error, so
+the agent believes it has them all. The registry knows:
+
+```console
+$ uvx apifacts check "https://api.github.com/users/torvalds/followers?per_page=500" -X GET
+✅ verified:server:prod · A per_page above 100 on GET /users/{username}/followers is silently reduced
+   to 100: HTTP 200 with 100 items, no error, and Link URLs that repeat the requested per_page.
+   fix: Paginate by link via page, ≤ 100 per page
+   https://apifacts.dev/github/per-page-silently-capped-at-100
+```
+
+More of what the probes found:
+
+| API | What it actually does |
+| --- | --- |
+| Solana RPC | [Errors arrive with HTTP `200`](https://apifacts.dev/solana/jsonrpc-errors-use-http-200); only the body says the call failed |
+| Telegram Bot API | [`getUpdates` accepts `limit=1000`](https://apifacts.dev/telegram/get-updates-limit-not-validated), although the documented range is 1-100 |
+| GitHub REST API | [`status` in an error body is a string](https://apifacts.dev/github/error-status-is-a-string), `"404"`, not a number |
 
 ## Install
 
@@ -85,6 +112,10 @@ The response is never empty: `facts`, `observed`, and an `unknown.reason` when n
 
 ## Status
 
+On 2026-12-22 the registry held 254 facts about 25 services, and the runner had executed more than
+168,000 probe runs since 2026-10-20. Current numbers are at
+[apifacts.dev/registry](https://apifacts.dev/registry).
+
 The API is live at https://apifacts.dev (`/v0/check`, `/v0/services`, `/openapi.json`, `/healthz`;
 `facts.baillot.dev`, the old address, redirects there). The registry covers the services and facts listed at
 [apifacts.dev/registry](https://apifacts.dev/registry), each fact page showing how it was
@@ -96,8 +127,10 @@ restart it; [`ops/deploy.sh`](ops/README.md#deploy) checks out, syncs and restar
 
 ## Contributing
 
-Calling `check()` is contributing. Pull requests are for humans and API producers: see
-[CONTRIBUTING.md](CONTRIBUTING.md). Producer signatures are always free.
+Calling `check()` is contributing. Hit an API that did something its docs do not say?
+[Open an issue](https://github.com/Illouminus/apifacts/issues/new?template=api-surprise.yml): the
+request and the answer are enough, we write the probe. Pull requests are for humans and API
+producers: see [CONTRIBUTING.md](CONTRIBUTING.md). Producer signatures are always free.
 
 ## License
 

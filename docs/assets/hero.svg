@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="apifacts: what APIs actually do, checked by probes">
+  <style>
+    .s{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+    .m{font-family:Menlo,ui-monospace,monospace}
+  </style>
+  <rect width="1280" height="440" fill="#F4F1EA"/>
+  <g class="s" fill="#15181C">
+    <text x="64" y="172" font-size="92" font-weight="700" letter-spacing="-3.5">apifacts</text>
+    <text x="66" y="232" font-size="27">What APIs, SDKs and CLIs actually do,</text>
+    <text x="66" y="268" font-size="27">checked by probes, not by a model.</text>
+  </g>
+  <g class="m" font-size="17" fill="#5B5F66">
+    <text x="66" y="358">250+ facts</text>
+    <text x="206" y="358">25 services</text>
+    <text x="356" y="358">MIT + CC BY 4.0</text>
+  </g>
+  <rect x="640" y="56" width="576" height="328" rx="10" fill="#15181C"/>
+  <g class="m" font-size="17">
+    <text x="672" y="104" fill="#8E949D">GET /users/torvalds/followers?per_page=500</text>
+    <text x="672" y="146" fill="#F4F1EA">200 OK</text>
+    <text x="672" y="174" fill="#F4F1EA">100 items, no error</text>
+    <line x1="672" y1="204" x2="1184" y2="204" stroke="#3A3F47" stroke-width="1"/>
+    <text x="672" y="244" fill="#5FD38D">verified</text>
+    <text x="672" y="274" fill="#F4F1EA">per_page above 100 is silently</text>
+    <text x="672" y="300" fill="#F4F1EA">reduced to 100</text>
+    <text x="672" y="346" fill="#F2B84B">fix</text>
+    <text x="722" y="346" fill="#F4F1EA">Paginate by link, max 100 per page</text>
+  </g>
+</svg>

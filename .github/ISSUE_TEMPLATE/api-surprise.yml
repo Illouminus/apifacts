@@ -1,0 +1,27 @@
+name: An API surprised me
+description: An API, SDK or CLI did something its docs do not say, or say differently.
+title: "<service>: <what happened>"
+body:
+  - type: markdown
+    attributes:
+      value: Never paste keys, tokens or personal data. We turn the report into a probe; the fact is published once the probe reproduces it.
+  - type: input
+    id: request
+    attributes:
+      label: Request
+      description: Method and URL, or the package and call.
+      placeholder: GET https://api.github.com/users/octocat/followers?per_page=500
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Status code and the error text or the odd part of the body.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the docs say
+      description: A link to the page is enough. Leave empty if the docs say nothing.
