@@ -12,7 +12,7 @@ Status: ✅ verified:server:prod · first seen 2026-11-23 · last confirmed 2026
 
 ## Example
 
-What probe [`af:google-firestore:probe:unauthenticated-test-mode`](../../probes/google-firestore/unauthenticated-test-mode.yaml) sends (prod) and what it checks in the answer.
+What probe [`af:google-firestore:probe:unauthenticated-test-mode-expired`](../../probes/google-firestore/unauthenticated-test-mode-expired.yaml) sends (prod) and what it checks in the answer.
 
 ```http
 GET https://firestore.googleapis.com/v1/projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch
@@ -48,7 +48,7 @@ env: prod · plan: any · region: any · account_state: expired_test_mode_rules
 
 ## Evidence
 
-Probe `af:google-firestore:probe:unauthenticated-test-mode` (declarative, [source](../../probes/google-firestore/unauthenticated-test-mode.yaml))
+Probe `af:google-firestore:probe:unauthenticated-test-mode-expired` (declarative, [source](../../probes/google-firestore/unauthenticated-test-mode-expired.yaml))
 
 Observations: none from reporters yet.
 

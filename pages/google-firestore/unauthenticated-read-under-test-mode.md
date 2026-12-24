@@ -2,34 +2,13 @@
 
 **Cloud Firestore (Firebase) REST API · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`**
 
-Status: ✅ verified:server:prod · first seen 2026-10-24 · last confirmed 2026-11-21 · 443 confirmations from 2 vantages
+Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-22 · 443 confirmations from 2 vantages · not reproduced by the last 495 probe runs; not refuted
 
 > While a database runs on test-mode security rules, REST reads with no credentials at all are allowed: a missing document is 404 NOT_FOUND and a list is HTTP 200, rather than 401 or 403.
 
 ## What to do
 
 1. No client-side fix known (by design).
-
-## Example
-
-What probe [`af:google-firestore:probe:unauthenticated-test-mode`](../../probes/google-firestore/unauthenticated-test-mode.yaml) sends (prod) and what it checks in the answer.
-
-```http
-GET https://firestore.googleapis.com/v1/projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch
-```
-
-Response (only what the probe asserts; other fields omitted):
-
-```http
-HTTP 403
-
-{
-  "error": {
-    "status": "PERMISSION_DENIED",
-    "message": "Missing or insufficient permissions."
-  }
-}
-```
 
 ## In your code
 
@@ -48,7 +27,7 @@ env: prod · plan: any · region: any · account_state: test_mode_rules
 
 ## Evidence
 
-Probe `af:google-firestore:probe:unauthenticated-test-mode` (declarative, [source](../../probes/google-firestore/unauthenticated-test-mode.yaml))
+No probe or official document yet.
 
 Observations: none from reporters yet.
 

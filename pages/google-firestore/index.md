@@ -28,7 +28,7 @@ Hosts: `firestore.googleapis.com` · 19 facts
 ## Auth quirks
 
 - 🔵 official · [Server client libraries bypass all Firestore security rules and authenticate with Application Default Credentials, so their access is decided by IAM, not by the rules.](server-access-bypasses-security-rules.md) · POST /v1/projects/{project}/databases/{database}/documents:runQuery · env prod
-- ✅ verified:server:prod · [`Document "projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch" not found.`](unauthenticated-read-under-test-mode.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
+- ⚪ stale · [`Document "projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch" not found.`](unauthenticated-read-under-test-mode.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
 - ✅ verified:server:prod · [`Permission denied on resource project agent-facts-nosuch-project-x.`](unknown-project-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
 
 ## Pagination
