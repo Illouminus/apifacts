@@ -18,7 +18,6 @@ fixes:
   - {action: none_known, reason_kind: by_design}
 status: verified:server:prod
 evidence:
-  probe: af:google-firestore:probe:unauthenticated-test-mode
   first_seen: 2026-10-24T08:46:02Z
   confirmations: 443
   stale_counter: 0
