@@ -2,7 +2,7 @@
 
 **Gemini API · GET /v1/models/{model} · HTTP 404 `NOT_FOUND`**
 
-Status: ✅ verified:server:prod · first seen 2026-10-24 · last confirmed 2026-11-21 · 531 confirmations from 2 vantages
+Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-12-02 · 531 confirmations from 2 vantages · not reproduced by the last 268 probe runs; not refuted
 
 > The alias gemini-flash-latest and preview models such as gemini-3-flash-preview answer on v1beta but return HTTP 404 NOT_FOUND on v1.
 

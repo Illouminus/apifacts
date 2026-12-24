@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:card-insufficient-funds
   first_seen: 2026-10-24T07:53:48Z
-  confirmations: 61
+  confirmations: 80
   stale_counter: 0
-  last_confirmed: 2026-11-20T20:31:16Z
+  last_confirmed: 2026-12-23T15:30:57Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

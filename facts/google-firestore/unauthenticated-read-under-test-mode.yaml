@@ -16,16 +16,16 @@ dimensions:
   account_state: test_mode_rules
 fixes:
   - {action: none_known, reason_kind: by_design}
-status: verified:server:prod
+status: stale
 evidence:
   probe: af:google-firestore:probe:unauthenticated-test-mode
   first_seen: 2026-10-24T08:46:02Z
   confirmations: 443
-  stale_counter: 0
-  last_confirmed: 2026-11-21T00:46:16Z
+  stale_counter: 495
+  last_confirmed: 2026-11-22T23:30:26Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe
   author: bot
   created: 2026-10-24
-  history: [{date: 2026-10-24, change: created, by: bot}]
+  history: [{date: 2026-10-24, change: created, by: bot}, {date: 2026-12-15, change: stale, by: bot, previous_status: verified:server:prod}]

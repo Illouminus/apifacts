@@ -17,7 +17,7 @@ Hosts: `api.mainnet-beta.solana.com`, `api.mainnet.solana.com` · 14 facts
 ## Silent behavior
 
 - ✅ verified:server:prod · [JSON-RPC errors from the public mainnet endpoint, such as -32601 Method not found, arrive with HTTP status 200; only the error object in the body signals the failure.](jsonrpc-errors-use-http-200.md) · POST / · env prod
-- ✅ verified:server:prod · [On 2026-10-20 getMinimumBalanceForRentExemption with dataLength 0 returned 650240 lamports on mainnet.](rent-exemption-minimum-zero-bytes.md) · POST / · env prod
+- ⚪ stale · [On 2026-10-20 getMinimumBalanceForRentExemption with dataLength 0 returned 650240 lamports on mainnet.](rent-exemption-minimum-zero-bytes.md) · POST / · env prod
 
 ## Deprecations
 

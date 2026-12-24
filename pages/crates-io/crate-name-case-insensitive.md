@@ -2,7 +2,7 @@
 
 **crates.io (Rust package registry) · GET /api/v1/crates/{crate} · HTTP 200**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 172 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 277 confirmations from 1 vantage
 
 ## What to do
 

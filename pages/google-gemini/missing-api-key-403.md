@@ -2,7 +2,7 @@
 
 **Gemini API · GET /v1beta/models · HTTP 403 `PERMISSION_DENIED`**
 
-Status: ✅ verified:server:prod · first seen 2026-10-24 · last confirmed 2026-12-15 · 482 confirmations from 2 vantages
+Status: ✅ verified:server:prod · first seen 2026-10-24 · last confirmed 2026-12-24 · 799 confirmations from 2 vantages
 
 > A request with no API key returns HTTP 403 PERMISSION_DENIED, not 401; the message varies ("Method doesn't allow unregistered callers" or "Permission denied on the service.").
 

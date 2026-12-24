@@ -2,7 +2,7 @@
 
 **Hacker News API (Firebase) · GET /v0/item/{id} · HTTP 301**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-15 · 254 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 409 confirmations from 1 vantage
 
 ## What to do
 
