@@ -5,7 +5,7 @@ target:
   surface: http
   method: POST
   path_template: /
-claim: "On 2026-10-20 getMinimumBalanceForRentExemption with dataLength 0 returned 650240 lamports on mainnet."
+claim: "getMinimumBalanceForRentExemption with dataLength 0 returns 329600 lamports on mainnet since 2026-12-09, down from 650240; SIMD-0437 lowers the rate in steps, so the value is not a constant."
 dimensions:
   env: prod
   account_state: anonymous

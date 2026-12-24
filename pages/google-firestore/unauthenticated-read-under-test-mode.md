@@ -21,11 +21,12 @@ GET https://firestore.googleapis.com/v1/projects/agent-facts-probes/databases/(d
 Response (only what the probe asserts; other fields omitted):
 
 ```http
-HTTP 404
+HTTP 403
 
 {
   "error": {
-    "status": "NOT_FOUND"
+    "status": "PERMISSION_DENIED",
+    "message": "Missing or insufficient permissions."
   }
 }
 ```
@@ -55,6 +56,7 @@ Observations: none from reporters yet.
 
 - [`Document "projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch" not found.`](document-not-found-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`
 - [`The database agentfacts-nosuch-db does not exist for project agent-facts-probes Please visit https://console.cloud.google.com/datastore/setup?project=agent-facts-probes to add a Cloud Datastore or Cloud Firestore database.`](unknown-database-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`
+- [`Missing or insufficient permissions.`](unauthenticated-read-after-test-mode-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 403 `PERMISSION_DENIED`
 - [`Permission denied on resource project agent-facts-nosuch-project-x.`](unknown-project-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 403 `PERMISSION_DENIED`
 
 ## Machine access

@@ -1,12 +1,13 @@
 # Cloud Firestore (Firebase) REST API
 
-Hosts: `firestore.googleapis.com` · 18 facts
+Hosts: `firestore.googleapis.com` · 19 facts
 
 ## Error meanings
 
 - ✅ verified:server:prod · [`Document "projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch" not found.`](document-not-found-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
 - ✅ verified:server:prod · [``Invalid property path "a b". Unquoted property paths must match regex ([a-zA-Z_][a-zA-Z_0-9]*), and quoted property paths must match regex (`(?:[^`\\]|(?:\\.))+`)``](invalid-field-path-400.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection} · env prod
 - ✅ verified:server:prod · [`Page size must be nonnegative.`](negative-page-size-400.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection} · env prod
+- ✅ verified:server:prod · [`Missing or insufficient permissions.`](unauthenticated-read-after-test-mode-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
 - ✅ verified:server:prod · [`The database agentfacts-nosuch-db does not exist for project agent-facts-probes Please visit https://console.cloud.google.com/datastore/setup?project=agent-facts-probes to add a Cloud Datastore or Cloud Firestore database.`](unknown-database-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · env prod
 
 ## Rate limits

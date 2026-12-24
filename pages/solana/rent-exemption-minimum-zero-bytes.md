@@ -1,4 +1,4 @@
-# On 2026-10-20 getMinimumBalanceForRentExemption with dataLength 0 returned 650240 lamports on mainnet.
+# getMinimumBalanceForRentExemption with dataLength 0 returns 329600 lamports on mainnet since 2026-12-09, down from 650240; SIMD-0437 lowers the rate in steps, so the value is not a constant.
 
 **Solana JSON-RPC (public mainnet endpoint) · POST /**
 
@@ -25,7 +25,7 @@ Response (only what the probe asserts; other fields omitted):
 HTTP 200
 
 {
-  "result": 650240
+  "result": 329600
 }
 ```
 

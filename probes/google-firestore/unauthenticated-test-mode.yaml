@@ -1,12 +1,16 @@
-# Keyless: under test-mode security rules an unauthenticated REST read is allowed.
+# Keyless: the project's test-mode rules (database created 2026-10-24) stopped allowing reads on
+# 2026-11-23, 30 days later. A denied read is 403 whether or not the document exists.
+# The account_state differs from the older fact unauthenticated-read-under-test-mode, so a pass here
+# never revives it.
 id: af:google-firestore:probe:unauthenticated-test-mode
 service: google-firestore
 env: prod
-account_state: test_mode_rules
+account_state: expired_test_mode_rules
 steps:
   - {do: http, method: GET, path: "/v1/projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch", auth: none}
   - {do: http, method: GET, path: "/v1/projects/agent-facts-probes/databases/(default)/documents/agent_facts", auth: none}
 assert:
-  - {step: 1, status: 404}
-  - {step: 1, json_path: $.error.status, equals: NOT_FOUND}
-  - {step: 2, status: 200}
+  - {step: 1, status: 403}
+  - {step: 1, json_path: $.error.status, equals: PERMISSION_DENIED}
+  - {step: 1, json_path: $.error.message, equals: Missing or insufficient permissions.}
+  - {step: 2, status: 403}

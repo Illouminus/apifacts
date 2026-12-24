@@ -1,3 +1,6 @@
+# The value follows SIMD-0437, which lowers lamports_per_byte in steps (6333, 5080, 2575, 1322, 696);
+# zero data costs 128 bytes, so 329600 = 128 * 2575. The next step makes this probe fail on purpose:
+# the fact goes stale until its value is updated here and in the fact.
 id: af:solana:probe:rent-exemption-zero-bytes
 service: solana
 env: prod
@@ -6,4 +9,4 @@ steps:
   - {do: http, method: POST, path: /, json: {jsonrpc: "2.0", id: 1, method: getMinimumBalanceForRentExemption, params: [0]}}
 assert:
   - {step: 1, status: 200}
-  - {step: 1, json_path: $.result, equals: 650240}
+  - {step: 1, json_path: $.result, equals: 329600}
