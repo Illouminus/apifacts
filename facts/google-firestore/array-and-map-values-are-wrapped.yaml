@@ -17,9 +17,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-firestore:probe:typed-document
   first_seen: 2026-10-24T09:44:52Z
-  confirmations: 441
+  confirmations: 584
   stale_counter: 0
-  last_confirmed: 2026-11-21T00:31:17Z
+  last_confirmed: 2026-12-24T01:15:52Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

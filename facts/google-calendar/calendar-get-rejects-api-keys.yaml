@@ -20,9 +20,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-calendar:probe:calendar-get-needs-oauth
   first_seen: 2026-10-24T08:41:03Z
-  confirmations: 2199
+  confirmations: 2709
   stale_counter: 0
-  last_confirmed: 2026-11-21T01:30:21Z
+  last_confirmed: 2026-12-24T01:46:05Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

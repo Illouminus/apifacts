@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:open-meteo:probe:latitude-out-of-range
   first_seen: 2026-11-30T13:01:14Z
-  last_confirmed: 2026-12-15T00:45:52Z
-  confirmations: 131
+  last_confirmed: 2026-12-23T23:16:52Z
+  confirmations: 210
   stale_counter: 0
   vantages: [illouminus]
 provenance:

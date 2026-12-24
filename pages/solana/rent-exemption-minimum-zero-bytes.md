@@ -2,7 +2,7 @@
 
 **Solana JSON-RPC (public mainnet endpoint) · POST /**
 
-Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-11-21 · 379 confirmations from 2 vantages
+Status: ⚪ stale · first seen 2026-10-20 · last confirmed 2026-12-09 · 379 confirmations from 2 vantages · not reproduced by the last 170 probe runs; not refuted
 
 ## What to do
 
