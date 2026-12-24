@@ -2,7 +2,8 @@
 # runner authenticates as the project's service account (google-service-account, a google family
 # key) with the datastore scope; Firestore has no read-only scope, the account's IAM role decides,
 # and probes are read-only GETs on the (default) database of project agent-facts-probes, created
-# 2026-10-24 in test mode (eur3) and still empty. Keyless steps show what an unauthenticated client
+# 2026-10-24 in test mode (eur3) and still empty. The test-mode rules stopped allowing reads on
+# 2026-11-23 (expired_test_mode_rules). Keyless steps show what an unauthenticated client
 # gets under those rules.
 key: google-firestore
 name: Cloud Firestore (Firebase) REST API
@@ -26,7 +27,7 @@ surfaces:
     - {ecosystem: npm, package: firebase}
 dimensions:
   env: {prod: https://firestore.googleapis.com}
-  account_state: [service_account, test_mode_rules]
+  account_state: [service_account, test_mode_rules, expired_test_mode_rules]
 auth:
   kind: google_service_account
   key_name: google-service-account

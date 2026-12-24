@@ -1,0 +1,31 @@
+id: af:google-firestore:unauthenticated-read-after-test-mode-403
+service: google-firestore
+kind: error_meaning
+target:
+  surface: http
+  method: GET
+  path_template: "/v1/projects/{project}/databases/{database}/documents/{collection}/{document}"
+signal:
+  status: 403
+  error_code: PERMISSION_DENIED
+  error_string: "Missing or insufficient permissions."
+  normalized: "missing or insufficient permissions"
+claim: "A database created in test mode on 2026-10-24 has refused REST reads without credentials since 2026-11-23: HTTP 403 PERMISSION_DENIED \"Missing or insufficient permissions.\", also for a document that does not exist."
+dimensions:
+  env: prod
+  account_state: expired_test_mode_rules
+fixes:
+  - {action: enable_in_dashboard, setting_key: firestore_security_rules, vendor_doc_url: https://firebase.google.com/docs/firestore/security/get-started}
+status: verified:server:prod
+evidence:
+  probe: af:google-firestore:probe:unauthenticated-test-mode-expired
+  first_seen: 2026-11-23T01:01:17Z
+  last_confirmed: 2026-12-24T11:24:10Z
+  confirmations: 1
+  stale_counter: 0
+  vantages: [illouminus]
+provenance:
+  source: probe
+  author: bot
+  created: 2026-12-24
+  history: [{date: 2026-12-24, change: created, by: bot}, {date: 2026-12-24, change: verified, by: bot, previous_status: reported}]

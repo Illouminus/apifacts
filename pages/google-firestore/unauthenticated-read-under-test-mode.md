@@ -10,26 +10,6 @@ Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-22 · 443 c
 
 1. No client-side fix known (by design).
 
-## Example
-
-What probe [`af:google-firestore:probe:unauthenticated-test-mode`](../../probes/google-firestore/unauthenticated-test-mode.yaml) sends (prod) and what it checks in the answer.
-
-```http
-GET https://firestore.googleapis.com/v1/projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch
-```
-
-Response (only what the probe asserts; other fields omitted):
-
-```http
-HTTP 404
-
-{
-  "error": {
-    "status": "NOT_FOUND"
-  }
-}
-```
-
 ## In your code
 
 When an SDK receives this response:
@@ -47,7 +27,7 @@ env: prod · plan: any · region: any · account_state: test_mode_rules
 
 ## Evidence
 
-Probe `af:google-firestore:probe:unauthenticated-test-mode` (declarative, [source](../../probes/google-firestore/unauthenticated-test-mode.yaml))
+No probe or official document yet.
 
 Observations: none from reporters yet.
 
@@ -55,6 +35,7 @@ Observations: none from reporters yet.
 
 - [`Document "projects/agent-facts-probes/databases/(default)/documents/agent_facts/nosuch" not found.`](document-not-found-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`
 - [`The database agentfacts-nosuch-db does not exist for project agent-facts-probes Please visit https://console.cloud.google.com/datastore/setup?project=agent-facts-probes to add a Cloud Datastore or Cloud Firestore database.`](unknown-database-404.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`
+- [`Missing or insufficient permissions.`](unauthenticated-read-after-test-mode-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 403 `PERMISSION_DENIED`
 - [`Permission denied on resource project agent-facts-nosuch-project-x.`](unknown-project-403.md) · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 403 `PERMISSION_DENIED`
 
 ## Machine access
