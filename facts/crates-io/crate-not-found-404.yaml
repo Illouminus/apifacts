@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:crates-io:probe:crate-not-found
   first_seen: 2026-11-30T12:57:00Z
-  last_confirmed: 2026-12-15T01:31:54Z
-  confirmations: 172
+  last_confirmed: 2026-12-24T01:32:01Z
+  confirmations: 277
   stale_counter: 0
   vantages: [illouminus]
 provenance:

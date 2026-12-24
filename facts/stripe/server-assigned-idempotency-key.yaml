@@ -17,9 +17,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:server-idempotency-key
   first_seen: 2026-10-24T07:53:55Z
-  confirmations: 62
+  confirmations: 77
   stale_counter: 0
-  last_confirmed: 2026-11-20T21:46:16Z
+  last_confirmed: 2026-12-23T21:31:07Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

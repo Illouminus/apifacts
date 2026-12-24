@@ -12,7 +12,7 @@ Facts about how APIs, SDKs and CLIs behave, for AI agents; each page shows how i
 | [GitHub REST API](github/index.md) | 29 | 22 | 7 | 0 | 0 | 0 |
 | [Google Calendar API](google-calendar/index.md) | 14 | 10 | 3 | 0 | 1 | 0 |
 | [Cloud Firestore (Firebase) REST API](google-firestore/index.md) | 19 | 15 | 3 | 0 | 1 | 0 |
-| [Gemini API](google-gemini/index.md) | 17 | 13 | 4 | 0 | 0 | 0 |
+| [Gemini API](google-gemini/index.md) | 17 | 5 | 4 | 0 | 8 | 0 |
 | [Google Sheets API](google-sheets/index.md) | 20 | 18 | 2 | 0 | 0 | 0 |
 | [Hacker News API (Firebase)](hacker-news/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |
 | [Linear API](linear/index.md) | 4 | 4 | 0 | 0 | 0 | 0 |

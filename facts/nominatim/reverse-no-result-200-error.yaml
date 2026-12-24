@@ -19,8 +19,8 @@ status: verified:server:prod
 evidence:
   probe: af:nominatim:probe:reverse-in-ocean
   first_seen: 2026-11-30T13:01:14Z
-  last_confirmed: 2026-12-15T00:45:59Z
-  confirmations: 254
+  last_confirmed: 2026-12-24T00:46:15Z
+  confirmations: 409
   stale_counter: 0
   vantages: [illouminus]
 provenance:

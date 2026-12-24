@@ -23,4 +23,4 @@ provenance:
   source: probe
   author: bot
   created: 2026-10-20
-  history: [{date: 2026-10-20, change: created, by: bot}, {date: 2026-12-24, change: "claim_updated:value_650240_to_329600", by: bot}]
+  history: [{date: 2026-10-20, change: created, by: bot}, {date: 2026-12-15, change: stale, by: bot, previous_status: verified:server:prod}, {date: 2026-12-24, change: "claim_updated:value_650240_to_329600", by: bot}]

@@ -19,8 +19,8 @@ status: verified:server:prod
 evidence:
   probe: af:npm-registry:probe:package-not-found
   first_seen: 2026-10-31T13:09:01Z
-  last_confirmed: 2026-11-21T01:46:22Z
-  confirmations: 709
+  last_confirmed: 2026-12-24T01:32:14Z
+  confirmations: 1009
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

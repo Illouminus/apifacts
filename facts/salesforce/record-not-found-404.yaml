@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:salesforce:probe:record-not-found
   first_seen: 2026-10-24T09:20:09Z
-  confirmations: 1309
+  confirmations: 1659
   stale_counter: 0
-  last_confirmed: 2026-11-21T01:30:20Z
+  last_confirmed: 2026-12-24T01:15:55Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

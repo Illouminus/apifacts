@@ -17,9 +17,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:deleted-customer
   first_seen: 2026-10-24T07:53:50Z
-  confirmations: 45
+  confirmations: 60
   stale_counter: 0
-  last_confirmed: 2026-11-21T00:16:16Z
+  last_confirmed: 2026-12-23T08:15:45Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

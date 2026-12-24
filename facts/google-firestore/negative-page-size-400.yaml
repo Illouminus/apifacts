@@ -20,9 +20,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-firestore:probe:list-parameter-errors
   first_seen: 2026-10-24T08:46:02Z
-  confirmations: 737
+  confirmations: 975
   stale_counter: 0
-  last_confirmed: 2026-11-21T01:30:19Z
+  last_confirmed: 2026-12-24T01:15:54Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe
