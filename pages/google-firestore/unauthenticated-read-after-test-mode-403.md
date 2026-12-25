@@ -2,7 +2,7 @@
 
 **Cloud Firestore (Firebase) REST API · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 403 `PERMISSION_DENIED`**
 
-Status: ✅ verified:server:prod · first seen 2026-11-23 · last confirmed 2026-12-24 · 1 confirmation from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-23 · last confirmed 2026-12-25 · 7 confirmations from 1 vantage
 
 > A database created in test mode on 2026-10-24 has refused REST reads without credentials since 2026-11-23: HTTP 403 PERMISSION_DENIED "Missing or insufficient permissions.", also for a document that does not exist.
 

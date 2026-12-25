@@ -2,7 +2,7 @@
 
 **crates.io (Rust package registry) · GET /api/v1/crates · HTTP 400**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 781 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 815 confirmations from 1 vantage
 
 > GET /api/v1/crates with per_page above 100 returns HTTP 400 with errors\[0\].detail "cannot request more than 100 items" instead of clamping to 100.
 

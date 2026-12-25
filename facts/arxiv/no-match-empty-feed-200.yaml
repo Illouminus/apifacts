@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:arxiv:probe:no-match-empty-feed
   first_seen: 2026-11-30T13:01:14Z
-  last_confirmed: 2026-12-24T01:31:53Z
-  confirmations: 242
+  last_confirmed: 2026-12-25T01:01:55Z
+  confirmations: 253
   stale_counter: 0
   vantages: [illouminus]
 provenance:

@@ -2,7 +2,7 @@
 
 **Open-Meteo · GET /v1/forecast · HTTP 400**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 211 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 220 confirmations from 1 vantage
 
 ## What to do
 
