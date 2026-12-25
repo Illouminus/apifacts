@@ -2,7 +2,7 @@
 
 **OpenStreetMap Nominatim · GET /reverse · HTTP 400**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 409 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 427 confirmations from 1 vantage
 
 > GET /reverse without lat returns HTTP 400 with {"error": {"code": 400, "message": "Parameter 'lat' missing."}}.
 

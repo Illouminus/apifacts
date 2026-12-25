@@ -19,9 +19,9 @@ status: verified:server:prod
 evidence:
   probe: af:telegram:probe:get-chat-not-found
   first_seen: 2026-10-24T08:17:36Z
-  confirmations: 1072
+  confirmations: 1104
   stale_counter: 0
-  last_confirmed: 2026-12-24T01:32:11Z
+  last_confirmed: 2026-12-25T01:46:14Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

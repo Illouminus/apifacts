@@ -2,7 +2,7 @@
 
 **Docker Hub registry · GET /v2/{namespace}/{repository}/manifests/{reference} · HTTP 401 `UNAUTHORIZED`**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 409 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 427 confirmations from 1 vantage
 
 > GET /v2/{namespace}/{repository}/manifests/{reference} for a repository that does not exist returns the same HTTP 401 UNAUTHORIZED as an existing one, not 404: without a token a 401 says nothing about existence.
 

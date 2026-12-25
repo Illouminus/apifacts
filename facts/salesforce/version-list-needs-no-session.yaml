@@ -17,9 +17,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:salesforce:probe:versions-without-session
   first_seen: 2026-10-24T09:20:11Z
-  confirmations: 973
+  confirmations: 1000
   stale_counter: 0
-  last_confirmed: 2026-12-24T01:32:11Z
+  last_confirmed: 2026-12-25T01:46:13Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

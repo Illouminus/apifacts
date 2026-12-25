@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:salesforce:probe:rest-on-login-host
   first_seen: 2026-10-24T09:20:10Z
-  confirmations: 975
+  confirmations: 1002
   stale_counter: 0
-  last_confirmed: 2026-12-24T01:00:33Z
+  last_confirmed: 2026-12-25T01:30:33Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

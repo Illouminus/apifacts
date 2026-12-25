@@ -20,8 +20,8 @@ status: verified:server:prod
 evidence:
   probe: af:npm-registry:probe:search-text-missing
   first_seen: 2026-10-31T13:09:01Z
-  last_confirmed: 2026-12-24T01:45:55Z
-  confirmations: 1009
+  last_confirmed: 2026-12-25T02:00:35Z
+  confirmations: 1043
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

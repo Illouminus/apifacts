@@ -20,7 +20,7 @@ evidence:
   probe: af:google-calendar:probe:no-api-key
   first_seen: 2026-10-24T08:41:04Z
   confirmations: 262
-  stale_counter: 435
+  stale_counter: 447
   last_confirmed: 2026-11-17T14:16:18Z
   vantages: [mac-dev, illouminus]
 provenance:

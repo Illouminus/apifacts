@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:wikidata:probe:syntax-error-400
   first_seen: 2026-11-30T13:03:49Z
-  last_confirmed: 2026-12-24T01:32:01Z
-  confirmations: 255
+  last_confirmed: 2026-12-25T01:02:07Z
+  confirmations: 267
   stale_counter: 0
   vantages: [illouminus]
 provenance:

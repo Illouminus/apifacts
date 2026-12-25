@@ -20,9 +20,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-gemini:probe:models-invalid-key
   first_seen: 2026-10-24T08:03:54Z
-  confirmations: 650
+  confirmations: 690
   stale_counter: 0
-  last_confirmed: 2026-12-24T01:15:54Z
+  last_confirmed: 2026-12-25T01:46:15Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

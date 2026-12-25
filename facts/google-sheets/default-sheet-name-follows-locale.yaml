@@ -20,9 +20,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-sheets:probe:default-sheet-name-localized
   first_seen: 2026-10-24T08:32:29Z
-  confirmations: 271
+  confirmations: 279
   stale_counter: 0
-  last_confirmed: 2026-12-23T23:16:51Z
+  last_confirmed: 2026-12-25T01:15:50Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

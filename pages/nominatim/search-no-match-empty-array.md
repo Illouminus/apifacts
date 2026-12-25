@@ -2,7 +2,7 @@
 
 **OpenStreetMap Nominatim · GET /search · HTTP 200**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-24 · 409 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 427 confirmations from 1 vantage
 
 ## What to do
 

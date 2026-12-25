@@ -20,8 +20,8 @@ status: verified:server:prod
 evidence:
   probe: af:linear:probe:invalid-key
   first_seen: 2026-10-31T13:45:05Z
-  last_confirmed: 2026-12-24T01:32:01Z
-  confirmations: 345
+  last_confirmed: 2026-12-25T01:02:07Z
+  confirmations: 357
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

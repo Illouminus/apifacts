@@ -20,7 +20,7 @@ status: stale
 evidence:
   first_seen: 2026-10-24T08:46:02Z
   confirmations: 443
-  stale_counter: 495
+  stale_counter: 505
   last_confirmed: 2026-11-22T23:30:26Z
   vantages: [mac-dev, illouminus]
 provenance:

@@ -2,7 +2,7 @@
 
 **Cloud Firestore (Firebase) REST API · GET /v1/projects/{project}/databases/{database}/documents/{collection}/{document} · HTTP 404 `NOT_FOUND`**
 
-Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-22 · 443 confirmations from 2 vantages · not reproduced by the last 495 probe runs; not refuted
+Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-22 · 443 confirmations from 2 vantages · not reproduced by the last 505 probe runs; not refuted
 
 > While a database runs on test-mode security rules, REST reads with no credentials at all are allowed: a missing document is 404 NOT_FOUND and a list is HTTP 200, rather than 401 or 403.
 

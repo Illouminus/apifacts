@@ -20,8 +20,8 @@ status: verified:server:prod
 evidence:
   probe: af:solana:probe:signatures-limit
   first_seen: 2026-10-20T09:15:16Z
-  confirmations: 486
-  last_confirmed: 2026-12-24T01:15:51Z
+  confirmations: 498
+  last_confirmed: 2026-12-25T01:15:51Z
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

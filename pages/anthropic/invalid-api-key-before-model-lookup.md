@@ -2,7 +2,7 @@
 
 **Claude API (Anthropic) · GET /v1/models/{model_id} · HTTP 401 `authentication_error`**
 
-Status: ✅ verified:server:prod · first seen 2026-10-31 · last confirmed 2026-12-24 · 512 confirmations from 2 vantages
+Status: ✅ verified:server:prod · first seen 2026-10-31 · last confirmed 2026-12-25 · 531 confirmations from 2 vantages
 
 > GET /v1/models/{model_id} with an invalid x-api-key returns HTTP 401 "invalid x-api-key" even for a model id that does not exist: the key is checked before the model.
 

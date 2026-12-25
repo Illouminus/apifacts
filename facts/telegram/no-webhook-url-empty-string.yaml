@@ -17,9 +17,9 @@ status: verified:server:prod
 evidence:
   probe: af:telegram:probe:no-webhook-state
   first_seen: 2026-10-24T08:17:39Z
-  confirmations: 1595
+  confirmations: 1634
   stale_counter: 0
-  last_confirmed: 2026-12-24T01:15:56Z
+  last_confirmed: 2026-12-25T01:46:15Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

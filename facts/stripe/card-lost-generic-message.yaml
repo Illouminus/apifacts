@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:card-lost
   first_seen: 2026-10-24T07:53:49Z
-  confirmations: 80
+  confirmations: 82
   stale_counter: 0
-  last_confirmed: 2026-12-23T16:31:04Z
+  last_confirmed: 2026-12-24T14:31:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

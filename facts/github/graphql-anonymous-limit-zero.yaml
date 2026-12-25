@@ -15,9 +15,9 @@ status: verified:server:prod
 evidence:
   probe: af:github:probe:rate-limit
   first_seen: 2026-10-20T09:01:22Z
-  confirmations: 1386
+  confirmations: 1420
   official_url: https://docs.github.com/en/rest/rate-limit/rate-limit
-  last_confirmed: 2026-12-24T01:32:14Z
+  last_confirmed: 2026-12-25T01:30:36Z
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

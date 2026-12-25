@@ -15,8 +15,8 @@ status: verified:server:prod
 evidence:
   probe: af:solana:probe:rent-exemption-zero-bytes
   first_seen: 2026-12-09T21:30:31Z
-  confirmations: 1
-  last_confirmed: 2026-12-24T11:28:12Z
+  confirmations: 5
+  last_confirmed: 2026-12-25T01:01:54Z
   stale_counter: 0
   vantages: [illouminus]
 provenance:

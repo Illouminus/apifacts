@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:limit-not-an-integer
   first_seen: 2026-10-24T07:53:53Z
-  confirmations: 118
+  confirmations: 121
   stale_counter: 0
-  last_confirmed: 2026-12-23T22:46:07Z
+  last_confirmed: 2026-12-24T17:45:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe
