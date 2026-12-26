@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:customer-not-found
   first_seen: 2026-10-24T07:53:50Z
-  confirmations: 704
+  confirmations: 724
   stale_counter: 0
-  last_confirmed: 2026-12-25T01:02:14Z
+  last_confirmed: 2026-12-26T01:31:53Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

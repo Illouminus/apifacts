@@ -19,8 +19,8 @@ status: verified:server:prod
 evidence:
   probe: af:rubygems:probe:versions-not-found
   first_seen: 2026-11-30T13:00:03Z
-  last_confirmed: 2026-12-25T01:30:35Z
-  confirmations: 814
+  last_confirmed: 2026-12-26T01:31:55Z
+  confirmations: 847
   stale_counter: 0
   vantages: [illouminus]
 provenance:

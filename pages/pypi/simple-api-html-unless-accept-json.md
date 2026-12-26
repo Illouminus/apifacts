@@ -2,7 +2,7 @@
 
 **PyPI (Python Package Index) · GET /simple/{project}/**
 
-Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-25 · 752 confirmations from 2 vantages
+Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-26 · 769 confirmations from 2 vantages
 
 ## What to do
 

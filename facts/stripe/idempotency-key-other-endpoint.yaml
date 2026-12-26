@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:idempotency-key-other-endpoint
   first_seen: 2026-10-24T07:53:51Z
-  confirmations: 54
+  confirmations: 55
   stale_counter: 0
-  last_confirmed: 2026-12-25T00:00:58Z
+  last_confirmed: 2026-12-25T21:16:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

@@ -20,9 +20,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-sheets:probe:invalid-api-key
   first_seen: 2026-10-24T08:32:30Z
-  confirmations: 279
+  confirmations: 287
   stale_counter: 0
-  last_confirmed: 2026-12-24T23:45:51Z
+  last_confirmed: 2026-12-26T01:46:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe
