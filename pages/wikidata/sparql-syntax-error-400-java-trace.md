@@ -2,7 +2,7 @@
 
 **Wikidata Query Service (SPARQL) · GET /sparql · HTTP 400**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 267 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-26 · 279 confirmations from 1 vantage
 
 ## What to do
 

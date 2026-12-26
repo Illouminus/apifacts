@@ -17,10 +17,10 @@ status: verified:server:prod
 evidence:
   probe: af:telegram:probe:method-names-case-insensitive
   first_seen: 2026-10-24T08:17:39Z
-  confirmations: 1647
+  confirmations: 1686
   stale_counter: 0
   official_url: https://core.telegram.org/bots/api#making-requests
-  last_confirmed: 2026-12-25T01:46:15Z
+  last_confirmed: 2026-12-26T01:31:57Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

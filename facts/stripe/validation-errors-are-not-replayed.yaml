@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:stripe:probe:validation-error-not-replayed
   first_seen: 2026-10-24T07:53:56Z
-  confirmations: 123
+  confirmations: 127
   stale_counter: 0
-  last_confirmed: 2026-12-24T17:45:51Z
+  last_confirmed: 2026-12-25T20:15:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe
