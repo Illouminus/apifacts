@@ -23,7 +23,7 @@ Spec: `docs/specs/08-ops-autonomy.md`. No Docker: a git checkout of this repo at
 |------|------|---------|
 | `agentfacts-api.service` | always, `127.0.0.1:8795`, 1 worker, no access log | yes |
 | `agentfacts-probe.timer` | every 15 min, `probe run --due --max 50 --vantage illouminus` | yes |
-| `agentfacts-digest.timer` | Monday 08:00 Europe/Paris, `ops/digest.py` | yes |
+| `agentfacts-digest.timer` | Monday 08:00 Europe/Paris, `ops/digest.py --no-send` | yes |
 | `agentfacts-refresh.timer` | daily 03:00 Europe/Paris, `probe run --refresh-evidence` | by hand after the deploy that adds it |
 | `agentfacts-quorum.timer` | hourly, quorum + bot (own token, verified-only auto-merge) | after the D-089 PR |
 | `agentfacts-indexnow.timer` | daily 05:00 Europe/Paris, `ops/indexnow.py` | by hand after the deploy that adds it |
@@ -144,9 +144,13 @@ rm ~/apps/agent-facts/ops/KILL
 ```
 
 A real run writes `~/claude-hub/state/reviews/agent-facts-<date>.md`, a journal entry and (if
-reported facts lack a probe) a card, commits them with `bin/state-commit --as agent-facts`, and
-pings Telegram through the gateway (`send_telegram`, class `digest`, `X-Routine:
-agent-facts-digest`). Publications stay "policy not approved" until `ops/publish-policy.yaml`
+reported facts lack a probe) a card, commits them with `bin/state-commit --as agent-facts`. The unit
+runs it with `--no-send`: the gateway requires a key the unit does not read, so the digest stays in the
+report and the journal (owner's decision, 2026-12-29). Without the flag it also pings Telegram through
+the gateway (`send_telegram`, class `digest`, `X-Routine: agent-facts-digest`) and exits 1 when the
+ping fails. The unit sets `NODE_OPTIONS=--jitless` because `state-commit` runs node validators and
+V8's JIT dies with SIGTRAP (rc=133) under `MemoryDenyWriteExecute`.
+Publications stay "policy not approved" until `ops/publish-policy.yaml`
 says `approved: true` (Edouard's tap). The report also carries the adoption line (below) and
 PyPI downloads without mirrors for `apifacts` and `apifacts-pytest` over the same week
 (pypistats `overall`; its newest day lags, so a Monday run may miss Sunday).

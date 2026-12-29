@@ -19,6 +19,7 @@ read is pypistats (PyPI downloads, D-092). No LLM, no vendor API. Output:
 4. one `bin/state-commit --as agent-facts` for exactly those paths;
 5. a 5–8 line ping through the Telegram gateway (`send_telegram`, class `digest`, header
    `X-Routine: agent-facts-digest`). The gateway decides; a diverted ping is reported, not retried.
+   The systemd unit passes `--no-send` and skips this step (ops/README.md → Digest).
 
 Window = the last complete reporter-net salt period (Monday 00:00 UTC → Monday 00:00 UTC, D-085),
 so "networks" is an exact distinct count; `--current` takes the running period up to now (test

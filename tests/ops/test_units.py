@@ -69,7 +69,16 @@ def test_digest_timer_monday_8_paris():
 
 def test_digest_service_runs_ops_digest():
     service = unit("agentfacts-digest.service")["Service"]
-    assert service["ExecStart"] == f"{APP}/.venv/bin/python {APP}/ops/digest.py --root {APP}"
+    # --no-send: the gateway answers 401 without a key and the digest stays out of Telegram
+    # (owner's decision, 2026-12-29); without the flag the unit ends failed every Monday
+    assert service["ExecStart"] == (
+        f"{APP}/.venv/bin/python {APP}/ops/digest.py --root {APP} --no-send"
+    )
+
+
+def test_digest_service_lets_node_run_without_a_jit():
+    # state-commit's validators are node scripts; under MemoryDenyWriteExecute V8's JIT dies (rc=133)
+    assert environment("agentfacts-digest.service") == {"NODE_OPTIONS": "--jitless"}
 
 
 def test_quorum_service_puts_user_local_bin_on_path():

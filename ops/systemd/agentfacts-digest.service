@@ -1,12 +1,16 @@
 # Weekly digest (spec 08): report into megabrain state/reviews (+ state-commit --as agent-facts)
-# and a 5–8 line ping through the Telegram gateway. Dry run by hand: ops/digest.py --dry-run.
+# No Telegram: --no-send, owner's decision of 2026-12-29 (ops/README.md → Digest). Dry run by hand:
+# ops/digest.py --dry-run.
 [Unit]
 Description=apifacts weekly digest
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/apps/agent-facts
-ExecStart=%h/apps/agent-facts/.venv/bin/python %h/apps/agent-facts/ops/digest.py --root %h/apps/agent-facts
+ExecStart=%h/apps/agent-facts/.venv/bin/python %h/apps/agent-facts/ops/digest.py --root %h/apps/agent-facts --no-send
+# state-commit runs node validators; V8's JIT needs W+X memory, which MemoryDenyWriteExecute refuses
+# (node dies with SIGTRAP, rc=133). --jitless keeps the hardening and lets them run.
+Environment=NODE_OPTIONS=--jitless
 TimeoutStartSec=300
 # Hardening (sec card 2026-10-23, D-089): seccomp and prctl only. Mount-namespace options
 # (ProtectSystem, PrivateTmp, ReadWritePaths, InaccessiblePaths…) cannot work in user units on
