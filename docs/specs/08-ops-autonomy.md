@@ -1,8 +1,8 @@
 # 08 · Operations and autonomy
 
 **Done when:** the four timers below run on illouminus as user units, `state/projects/agent-facts.md`
-receives the weekly journal line automatically, the Monday digest arrives in Telegram with a single
-"✅ Publish batch" tap for outward publications, and the kill switch stops runner + bot within one tick
+receives the weekly journal line automatically, the Monday digest is written into state (Telegram and its
+"✅ Publish batch" tap are off since 29.12.2026, see below), and the kill switch stops runner + bot within one tick
 (tested on the host with a dry run).
 
 ## Timers (systemd user units, `ops/systemd/`)
@@ -13,7 +13,7 @@ receives the weekly journal line automatically, the Monday digest arrives in Tel
 | `agentfacts-quorum.timer` | hourly | `apifacts quorum run && apifacts bot publish` |
 | `agentfacts-refresh.timer` | daily 03:00 Europe/Paris | `apifacts probe run --refresh-evidence` (counters → facts/, added 24.10.2026) |
 | `agentfacts-pages.timer` | on merge (CI) | pages build in CI, not on the host |
-| `agentfacts-digest.timer` | Mon 08:00 Europe/Paris | `ops/digest.py` → Telegram (question class, D-062) |
+| `agentfacts-digest.timer` | Mon 08:00 Europe/Paris | `ops/digest.py --no-send` → report and journal in state, no Telegram (owner's decision, 29.12.2026) |
 | `agentfacts-indexnow.timer` | daily 05:00 Europe/Paris | `ops/indexnow.py` → IndexNow ping for changed pages (after the 03:00 refresh and its deploy) |
 
 Deploy: git checkout on the host, no image — `ops/deploy.sh` behind a forced-command SSH key: detached checkout of the merged sha, `uv sync --frozen --no-dev`, restart `agentfacts-api`, poll `/healthz`, roll back on failure.
@@ -25,6 +25,9 @@ units on illouminus and needs system units under a dedicated user (`ops/README.m
 API behind Caddy at `apifacts.dev` `[tap: DNS record once]`.
 
 ## Weekly digest (one message, one tap)
+
+The message below is the design; since 29.12.2026 the unit does not send it (`--no-send`), the week is
+read in the report and the journal.
 
 ```
 apifacts · week 44

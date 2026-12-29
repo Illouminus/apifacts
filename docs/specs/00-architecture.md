@@ -92,5 +92,6 @@ call from any agent returns the matching facts and typed fixes and, if the targe
 stores a normalized observation. The hourly quorum job groups observations; a group that meets quorum
 becomes a `reported` fact draft and, if a probe template exists for that endpoint and signal, schedules a
 probe; a confirming probe upgrades the draft to `verified:server:<env>`. The bot opens one PR per batch of
-new or changed facts; CI validates schemas and regenerates pages; the merge bot merges when green. The
-weekly digest proposes outward publications in one batch for one tap.
+new or changed facts; CI validates schemas and regenerates pages; the merge bot merges when green. By
+design the weekly digest proposes outward publications in one batch for one tap; since 29.12.2026 it is
+not sent to Telegram (spec 08, "Weekly digest").
