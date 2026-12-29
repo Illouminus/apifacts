@@ -2,7 +2,7 @@
 
 **GitHub REST API · GET /users/{username}/followers**
 
-Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-25 · 1419 confirmations from 2 vantages
+Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-26 · 1452 confirmations from 2 vantages
 
 ## What to do
 

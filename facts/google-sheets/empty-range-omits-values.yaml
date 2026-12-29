@@ -17,9 +17,9 @@ status: verified:server:prod
 evidence:
   probe: af:google-sheets:probe:empty-range-has-no-values
   first_seen: 2026-10-24T08:32:30Z
-  confirmations: 281
+  confirmations: 288
   stale_counter: 0
-  last_confirmed: 2026-12-25T01:30:31Z
+  last_confirmed: 2026-12-26T00:15:51Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

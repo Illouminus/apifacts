@@ -20,8 +20,8 @@ status: verified:server:prod
 evidence:
   probe: af:github:probe:search-query-too-long
   first_seen: 2026-10-20T09:01:24Z
-  confirmations: 699
-  last_confirmed: 2026-12-25T01:02:13Z
+  confirmations: 716
+  last_confirmed: 2026-12-26T00:45:58Z
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

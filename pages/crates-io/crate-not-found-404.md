@@ -2,7 +2,7 @@
 
 **crates.io (Rust package registry) · GET /api/v1/crates/{crate} · HTTP 404**
 
-Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-25 · 289 confirmations from 1 vantage
+Status: ✅ verified:server:prod · first seen 2026-11-30 · last confirmed 2026-12-26 · 301 confirmations from 1 vantage
 
 ## What to do
 

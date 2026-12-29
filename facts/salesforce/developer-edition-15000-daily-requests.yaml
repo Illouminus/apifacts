@@ -17,9 +17,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:salesforce:probe:daily-api-limit
   first_seen: 2026-10-24T09:20:08Z
-  confirmations: 602
+  confirmations: 618
   stale_counter: 0
-  last_confirmed: 2026-12-25T01:15:52Z
+  last_confirmed: 2026-12-26T01:16:55Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

@@ -2,7 +2,7 @@
 
 **Solana JSON-RPC (public mainnet endpoint) · POST / · HTTP 200 `-32602`**
 
-Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-25 · 500 confirmations from 2 vantages
+Status: ✅ verified:server:prod · first seen 2026-10-20 · last confirmed 2026-12-26 · 512 confirmations from 2 vantages
 
 > getBlock with commitment processed returns JSON-RPC error -32602 Method does not support commitment below \`confirmed\`.
 

@@ -17,8 +17,8 @@ status: verified:server:prod
 evidence:
   probe: af:github:probe:repo-not-found
   first_seen: 2026-10-20T09:01:23Z
-  confirmations: 213
-  last_confirmed: 2026-12-25T01:45:50Z
+  confirmations: 218
+  last_confirmed: 2026-12-26T01:16:50Z
   stale_counter: 0
   vantages: [mac-dev, illouminus]
 provenance:

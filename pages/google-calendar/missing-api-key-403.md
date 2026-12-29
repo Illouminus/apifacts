@@ -2,7 +2,7 @@
 
 **Google Calendar API · GET /calendar/v3/calendars/{calendar_id}/events · HTTP 403**
 
-Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-17 · 262 confirmations from 2 vantages · not reproduced by the last 447 probe runs; not refuted
+Status: ⚪ stale · first seen 2026-10-24 · last confirmed 2026-11-17 · 262 confirmations from 2 vantages · not reproduced by the last 459 probe runs; not refuted
 
 > events.list on a public calendar with no API key or token returns HTTP 403 ("Method doesn't allow unregistered callers").
 

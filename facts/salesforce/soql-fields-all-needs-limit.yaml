@@ -20,9 +20,9 @@ status: verified:server:sandbox
 evidence:
   probe: af:salesforce:probe:soql-fields-all-needs-limit
   first_seen: 2026-10-24T09:20:10Z
-  confirmations: 602
+  confirmations: 618
   stale_counter: 0
-  last_confirmed: 2026-12-25T01:30:32Z
+  last_confirmed: 2026-12-26T01:31:52Z
   vantages: [mac-dev, illouminus]
 provenance:
   source: probe

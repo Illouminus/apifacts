@@ -2,7 +2,7 @@
 
 **Salesforce Platform REST API · GET /services/data/{version}/sobjects/{object}/{id} · HTTP 404**
 
-Status: ✅ verified:server:sandbox · first seen 2026-10-24 · last confirmed 2026-12-25 · 1699 confirmations from 2 vantages
+Status: ✅ verified:server:sandbox · first seen 2026-10-24 · last confirmed 2026-12-26 · 1738 confirmations from 2 vantages
 
 ## What to do
 
