@@ -77,7 +77,8 @@ def test_digest_service_runs_ops_digest():
 
 
 def test_digest_service_lets_node_run_without_a_jit():
-    # state-commit's validators are node scripts; under MemoryDenyWriteExecute V8's JIT dies (rc=133)
+    # state-commit's validators are node scripts; V8's JIT dies (rc=133) under
+    # MemoryDenyWriteExecute
     assert environment("agentfacts-digest.service") == {"NODE_OPTIONS": "--jitless"}
 
 
